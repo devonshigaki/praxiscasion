@@ -1,0 +1,47 @@
+import React from "react"
+import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
+
+const _inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const _playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+});
+
+export const metadata: Metadata = {
+  title: "Praxis Casion",
+  description:
+    "Strategic advisory for coordination, timing, and decisive action under uncertainty. A partner firm to Sloane / Adler.",
+  keywords: [
+    "strategic advisory",
+    "coordination",
+    "operational readiness",
+    "decision support",
+  ],
+    generator: 'v0.app'
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1a1a1f",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="font-sans antialiased bg-background text-foreground">
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  );
+}

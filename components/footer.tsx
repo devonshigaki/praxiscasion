@@ -1,0 +1,85 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border/50 bg-background">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {/* Brand */}
+          <div className="space-y-4">
+            <span className="font-serif text-lg tracking-tight text-foreground">
+              Praxis Casion
+            </span>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
+              Judgment before visibility. Action when timing matters.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div className="space-y-4">
+            <h3 className="text-xs uppercase tracking-widest text-muted-foreground">
+              Navigation
+            </h3>
+            <nav className="flex flex-col gap-2">
+              <Link
+                href="/practice"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Practice
+              </Link>
+              <Link
+                href="/approach"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Approach
+              </Link>
+              <Link
+                href="/principals"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Principals
+              </Link>
+              <Link
+                href="/contact"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Contact
+              </Link>
+            </nav>
+          </div>
+
+          {/* Partner Reference */}
+          <div className="space-y-4">
+            <h3 className="text-xs uppercase tracking-widest text-muted-foreground">
+              Partnership
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Praxis Casion operates as a partner firm to{" "}
+              <span className="text-foreground">Sloane / Adler</span>.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-muted-foreground">
+            All engagements are confidential.
+          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/privacy"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/terms"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Terms
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
