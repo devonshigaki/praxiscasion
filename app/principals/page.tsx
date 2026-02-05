@@ -3,50 +3,50 @@ import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Principals | Praxis Casion",
+  title: "Principals | Praxis Caisson Defense Technologies",
   description:
-    "Leadership with experience in government, defense, finance, and international organizations.",
+    "Leadership with experience in defense, technology, government, and healthcare systems.",
 };
 
 const principals = [
   {
     name: "M. Aldridge",
-    domain: "Defense & Strategic Planning",
+    domain: "Defense & Strategic Operations",
     background:
-      "Former senior policy advisor with experience across allied defense ministries. Two decades in operational planning and crisis coordination.",
-    emphasis: "Command alignment, contingency architecture, cross-border coordination.",
+      "Former senior defense advisor with experience across DoD program offices and allied defense ministries. Two decades in operational planning, technical program management, and mission integration.",
+    emphasis: "Enterprise readiness, command alignment, operational coordination.",
   },
   {
     name: "C. Harwell",
-    domain: "Finance & Governance",
+    domain: "Technology & Government Integration",
     background:
-      "Former managing director at a major international financial institution. Board advisory across regulated industries.",
-    emphasis: "Fiduciary structure, governance alignment, succession planning.",
+      "Former venture executive with extensive experience bridging commercial technology and federal procurement. Deep expertise in non-traditional acquisition pathways and compliance frameworks.",
+    emphasis: "Venture integration, procurement navigation, technology operationalization.",
   },
   {
     name: "R. Castillo",
-    domain: "International Affairs",
+    domain: "Healthcare & Mission Systems",
     background:
-      "Former diplomat with postings across three continents. Experience in multilateral negotiations and crisis diplomacy.",
-    emphasis: "Stakeholder coordination, reputational exposure, cross-jurisdictional matters.",
+      "Former federal health technology leader with experience designing and implementing care delivery systems at scale. Expert in AI integration, case management platforms, and clinical workflow optimization.",
+    emphasis: "Healthcare enablement, digital transformation, patient-centered technology.",
   },
 ];
 
 const standards = [
   {
-    title: "Confidentiality",
+    title: "Mission Focus",
     description:
-      "We do not disclose client relationships, past or present. All engagement details remain confidential unless explicitly waived in writing by the client.",
+      "Every engagement is evaluated against mission impact. We measure success by outcomes delivered to end users, not billable hours or activity metrics.",
   },
   {
-    title: "Independence",
+    title: "Security & Compliance",
     description:
-      "We maintain complete independence in our counsel. We do not accept engagements where pre-existing relationships could compromise objectivity.",
+      "We maintain rigorous security standards and compliance with all applicable federal requirements. Information security is foundational, not an afterthought.",
   },
   {
-    title: "Conflicts",
+    title: "Transparency",
     description:
-      "We conduct thorough conflict assessments before engagement. We decline matters where potential conflicts cannot be clearly resolved.",
+      "Clear communication on scope, timelines, and resource requirements. We proactively surface risks and recommend course corrections before problems compound.",
   },
 ];
 
@@ -55,7 +55,7 @@ export default function PrincipalsPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
 
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-24">
         {/* Header */}
         <section className="border-b border-border/50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
@@ -64,12 +64,10 @@ export default function PrincipalsPage() {
                 Principals
               </h1>
               <p className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-balance">
-                Judgment shaped by responsibility.
+                Judgment shaped by mission experience.
               </p>
               <p className="mt-8 text-muted-foreground leading-relaxed max-w-2xl">
-                Our principals have held positions of consequence in government,
-                defense, finance, and international organizations. They advise
-                from experience, not theory.
+                Our principals bring decades of experience across defense, government technology, and healthcare systems. They lead from experience, not theory.
               </p>
             </div>
           </div>
@@ -86,7 +84,7 @@ export default function PrincipalsPage() {
                 >
                   {/* Name and Domain */}
                   <div className="lg:col-span-4">
-                    <span className="font-serif text-4xl lg:text-5xl text-muted-foreground/30 block mb-4">
+                    <span className="font-mono text-4xl lg:text-5xl text-accent/50 block mb-4">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h2 className="font-serif text-2xl lg:text-3xl text-foreground mb-2">
@@ -131,7 +129,7 @@ export default function PrincipalsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
               {standards.map((standard) => (
-                <div key={standard.title} className="space-y-4">
+                <div key={standard.title} className="space-y-4 p-6 border border-border/50 bg-background">
                   <h3 className="text-foreground font-medium text-lg">
                     {standard.title}
                   </h3>

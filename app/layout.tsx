@@ -15,14 +15,16 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Praxis Casion",
+  title: "Praxis Caisson Defense Technologies",
   description:
-    "Strategic advisory for coordination, timing, and decisive action under uncertainty. A partner firm to Sloane / Adler.",
+    "We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support. Command the Future. Own the Advantage.",
   keywords: [
-    "strategic advisory",
-    "coordination",
-    "operational readiness",
-    "decision support",
+    "defense technology",
+    "government contractor",
+    "enterprise readiness",
+    "venture integration",
+    "healthcare delivery",
+    "mission success",
   ],
     generator: 'v0.app'
 };

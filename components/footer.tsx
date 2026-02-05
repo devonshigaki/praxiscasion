@@ -7,11 +7,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <span className="font-serif text-lg tracking-tight text-foreground">
-              Praxis Casion
+            <span className="font-serif text-xl tracking-tight text-foreground">
+              Praxis Caisson
             </span>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Judgment before visibility. Action when timing matters.
+              Command the Future. Own the Advantage. Together, We Master the Mission.
             </p>
           </div>
 
@@ -22,10 +22,10 @@ export function Footer() {
             </h3>
             <nav className="flex flex-col gap-2">
               <Link
-                href="/practice"
+                href="/capabilities"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                Practice
+                Capabilities
               </Link>
               <Link
                 href="/approach"
@@ -48,21 +48,26 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Partner Reference */}
+          {/* Contact */}
           <div className="space-y-4">
             <h3 className="text-xs uppercase tracking-widest text-muted-foreground">
-              Partnership
+              Inquiries
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Praxis Casion operates as a partner firm to{" "}
-              <span className="text-foreground">Sloane / Adler</span>.
+              For partnership and contract inquiries, please use our secure contact form.
             </p>
+            <Link
+              href="/contact"
+              className="inline-block text-sm text-foreground hover:text-accent transition-colors"
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">
-            All engagements are confidential.
+            PRAXIS-Caisson Defense Technologies. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link

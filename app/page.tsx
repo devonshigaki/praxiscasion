@@ -1,20 +1,35 @@
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { WorldClocks } from "@/components/world-clocks";
 import Link from "next/link";
 
-const pillars = [
+const capabilities = [
   {
-    title: "Coordination",
-    description: "Alignment across jurisdictions and stakeholders when synchronization determines outcome.",
+    num: "01",
+    title: "Enterprise Readiness",
+    description: "Functions designed, aligned, and validated ahead of operational demand.",
   },
   {
-    title: "Readiness",
-    description: "Preparation that anticipates the moment. Structures built before they are needed.",
+    num: "02",
+    title: "Strategic Communication",
+    description: "Messaging frameworks established before alignment is required.",
   },
   {
-    title: "Execution",
-    description: "Action informed by experience. Judgment applied where decisions must endure.",
+    num: "03",
+    title: "Venture Integration",
+    description: "Commercial innovation translated into deployable government solutions.",
   },
+  {
+    num: "04",
+    title: "Healthcare Delivery",
+    description: "Technology that prioritizes care delivery over administrative burden.",
+  },
+];
+
+const principles = [
+  { title: "Bias for Action", description: "Progress is created by decisive movement, not prolonged deliberation." },
+  { title: "Speed with Discipline", description: "Efficiency matters, but speed must be intentional, structured, and repeatable." },
+  { title: "Radical Collaboration", description: "Cross-functional collaboration and open information flow are essential." },
 ];
 
 export default function HomePage() {
@@ -24,27 +39,26 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="min-h-screen flex flex-col justify-center pt-20">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-            <div className="max-w-4xl">
+        <section className="min-h-screen flex flex-col justify-center pt-24">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+            <div className="max-w-4xl mx-auto text-center">
               {/* Hero Headline */}
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-tight text-balance">
-                Action when timing matters more than explanation.
+                Command the Future. Own the Advantage. Together, We Master the Mission.
               </h1>
 
-              {/* Subhead */}
-              <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
-                Strategic coordination and judgment under uncertainty. We advise
-                principals who must act before clarity arrives.
+              {/* Primary Statement */}
+              <p className="mt-10 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+                Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You're not buying a capability—you're securing mission success.
               </p>
 
               {/* CTA */}
-              <div className="mt-12">
+              <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200"
                 >
-                  Request a conversation
+                  Request Partnership Inquiry
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -59,50 +73,54 @@ export default function HomePage() {
                     />
                   </svg>
                 </Link>
+                <Link
+                  href="/capabilities"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border text-foreground text-sm tracking-wide hover:bg-secondary transition-colors duration-200"
+                >
+                  View Capabilities
+                </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Practice Pillars */}
-        <section className="border-t border-border/50">
+        {/* Capabilities Preview */}
+        <section className="border-t border-border/50 bg-secondary/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
             <div className="mb-16">
               <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
-                Practice
+                Capabilities
               </h2>
               <p className="font-serif text-2xl md:text-3xl lg:text-4xl leading-tight max-w-2xl text-balance">
-                We operate at the intersection of informed action and critical timing.
+                We operationalize innovation before barriers form.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-              {pillars.map((pillar, index) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {capabilities.map((cap) => (
                 <div
-                  key={pillar.title}
-                  className="group relative"
+                  key={cap.title}
+                  className="group relative p-6 border border-border/50 bg-background hover:border-accent/50 transition-colors"
                 >
-                  <div className="mb-6">
-                    <span className="font-serif text-5xl lg:text-6xl text-muted-foreground/30">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                  <span className="font-mono text-3xl text-accent/40 block mb-4">
+                    {cap.num}
+                  </span>
                   <h3 className="text-lg font-medium mb-3 text-foreground">
-                    {pillar.title}
+                    {cap.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {pillar.description}
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {cap.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-16 pt-16 border-t border-border/50">
+            <div className="mt-12 text-center">
               <Link
-                href="/practice"
+                href="/capabilities"
                 className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                View full practice areas
+                View all capabilities
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -121,35 +139,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Engagement Posture */}
-        <section className="border-t border-border/50 bg-secondary/30">
+        {/* Operating Principles Preview */}
+        <section className="border-t border-border/50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
               <div>
                 <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
-                  Engagement
+                  Operating Principles
                 </h2>
                 <p className="font-serif text-2xl md:text-3xl leading-tight text-balance">
-                  Limited engagements. Confidential counsel. Selective practice.
+                  How we deliver mission success.
                 </p>
               </div>
 
-              <div className="space-y-6">
-                <p className="text-muted-foreground leading-relaxed">
-                  We do not pursue volume. We do not publish case studies. We
-                  advise a limited number of principals on matters where
-                  judgment, timing, and discretion determine outcome.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  Praxis Casion operates as a partner firm to{" "}
-                  <span className="text-foreground font-medium">Sloane / Adler</span>,
-                  sharing a commitment to architectural discipline expressed
-                  through different operational postures.
-                </p>
+              <div className="space-y-8">
+                {principles.map((principle) => (
+                  <div key={principle.title} className="space-y-2">
+                    <h3 className="text-foreground font-medium">{principle.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {principle.description}
+                    </p>
+                  </div>
+                ))}
                 <div className="pt-4">
                   <Link
                     href="/approach"
-                    className="inline-flex items-center gap-2 text-sm text-foreground hover:text-muted-foreground transition-colors"
+                    className="inline-flex items-center gap-2 text-sm text-foreground hover:text-accent transition-colors"
                   >
                     Our approach
                     <svg
@@ -172,21 +187,28 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Credential Signal */}
-        <section className="border-t border-border/50">
+        {/* CTA Section */}
+        <section className="border-t border-border/50 bg-secondary/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-            <div className="max-w-3xl">
-              <p className="text-muted-foreground leading-relaxed mb-8">
-                Our principals have held positions of responsibility in
-                government, defense, finance, and international organizations.
-                We do not disclose client relationships. Our credibility is
-                established through referral and record.
+            <div className="max-w-3xl mx-auto text-center">
+              {/* Subtext Above Clocks */}
+              <p className="text-sm text-muted-foreground uppercase tracking-widest mb-12">
+                We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
+              </p>
+
+              {/* World Clocks - Situation Room */}
+              <div className="mb-12">
+                <WorldClocks />
+              </div>
+
+              <p className="font-serif text-2xl md:text-3xl lg:text-4xl leading-tight mb-8 text-balance">
+                Ready to secure mission success?
               </p>
               <Link
-                href="/principals"
-                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                href="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200"
               >
-                Meet the principals
+                Start a Conversation
                 <svg
                   className="w-4 h-4"
                   fill="none"
