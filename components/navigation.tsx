@@ -7,7 +7,7 @@ import { useState } from "react";
 
 const navItems = [
   { href: "/", label: "Home" },
-  { href: "/practice", label: "Practice" },
+  { href: "/capabilities", label: "Capabilities" },
   { href: "/approach", label: "Approach" },
   { href: "/principals", label: "Principals" },
   { href: "/contact", label: "Contact" },
@@ -18,13 +18,22 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50">
+      {/* Top Banner */}
+      <div className="border-b border-border/30 bg-secondary/20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-1.5">
+          <p className="text-[10px] uppercase tracking-widest text-muted-foreground text-center">
+            PRAXIS-Caisson Defense Technologies
+          </p>
+        </div>
+      </div>
+
       <nav className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
+          {/* Logo - Significantly larger */}
           <Link href="/" className="flex items-center gap-2">
-            <span className="font-serif text-lg tracking-tight text-foreground">
-              Praxis Casion
+            <span className="font-serif text-2xl lg:text-3xl tracking-tight text-foreground">
+              Praxis Caisson
             </span>
           </Link>
 

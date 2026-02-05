@@ -3,64 +3,58 @@ import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Approach | Praxis Casion",
+  title: "Approach | Praxis Caisson Defense Technologies",
   description:
-    "Our doctrine and operating principles. Discretion, readiness, coordination, and consequence.",
+    "Our doctrine and operating principles. We operationalize innovation before barriers form.",
 };
 
 const principles = [
   {
-    principle: "Discretion is a constraint, not a brand.",
-    explanation:
-      "We operate with discretion because the work demands it, not because it signals sophistication.",
+    title: "Bias for Action",
+    description: "Progress is created by decisive movement, not prolonged deliberation.",
   },
   {
-    principle: "Readiness precedes reassurance.",
-    explanation:
-      "We prepare structures before they are needed. Confidence follows capability.",
+    title: "Speed with Discipline",
+    description: "Efficiency matters, but speed must be intentional, structured, and repeatable.",
   },
   {
-    principle: "Coordination before communication.",
-    explanation:
-      "Action must be aligned before it is announced. Messaging follows execution.",
+    title: "Professional Conduct as a Baseline",
+    description: "Mission success depends on disciplined, respectful, and ethical engagement.",
   },
   {
-    principle: "Decisions are documented.",
-    explanation:
-      "Every material judgment is recorded. Accountability requires a record.",
+    title: "Radical Collaboration",
+    description: "Cross-functional collaboration and open information flow are essential to breaking silos and accelerating outcomes.",
   },
   {
-    principle: "Outcomes must endure.",
-    explanation:
-      "We advise for durability. Solutions that collapse under scrutiny are failures.",
+    title: "Shared Understanding, Shared Ownership",
+    description: "Clear communication and transparency align teams and drive collective accountability.",
   },
   {
-    principle: "Independence is maintained.",
-    explanation:
-      "We do not accept engagements that compromise our ability to counsel without conflict.",
+    title: "Pursuit of the Unreasonable",
+    description: "Meaningful innovation comes from those willing to attempt what others consider impossible.",
   },
 ];
 
 const engagementPhases = [
   {
-    phase: "Entry",
+    phase: "Discovery",
     description:
-      "All engagements begin with a confidential conversation to assess fit. We do not pursue business. Inquiries come through referral or direct outreach. Initial conversations are without obligation.",
+      "All engagements begin with a structured discovery process to assess mission requirements, stakeholder alignment, and technical readiness. We scope requirements before committing resources.",
   },
   {
-    phase: "Cadence",
+    phase: "Integration",
     description:
-      "Engagement rhythm is determined by context. Some matters require daily coordination. Others require periodic counsel. We do not impose structure where it does not serve the work.",
+      "We embed with your teams to understand operational context. Our approach prioritizes knowledge transfer and sustainable capability building over consultant dependency.",
   },
   {
-    phase: "Deliverables",
+    phase: "Execution",
     description:
-      "We provide judgment, not reports. Where documentation is required, it is minimal, precise, and secure. We do not produce material for the sake of production.",
+      "Delivery against agreed milestones with continuous feedback loops. We measure success by mission outcomes, not activity metrics.",
   },
   {
-    phase: "Boundaries",
+    phase: "Transition",
     description:
-      "We define scope clearly. We do not expand beyond agreed parameters without explicit consent. We exit cleanly when the work is complete.",
+      "Clean handoffs with documented processes and trained personnel. We build organizational capability, not permanent support requirements.",
   },
 ];
 
@@ -69,7 +63,7 @@ export default function ApproachPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
 
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-24">
         {/* Header */}
         <section className="border-b border-border/50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
@@ -78,92 +72,32 @@ export default function ApproachPage() {
                 Approach
               </h1>
               <p className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-balance">
-                We act before clarity arrives.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Etymology Sections */}
-        <section className="border-b border-border/50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-              {/* Praxis */}
-              <div className="space-y-6">
-                <h2 className="font-serif text-2xl lg:text-3xl text-foreground">
-                  Praxis
-                </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  From the Greek <em>prassein</em>: to do, to act, to carry out.
-                  In its earliest use, praxis referred to action taken in the
-                  real world, especially action that carried consequence and
-                  responsibility.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  Aristotle used praxis to describe action in civic life,
-                  leadership, and ethics. A leader demonstrated wisdom not by
-                  explaining ideas, but by choosing well and acting under
-                  imperfect conditions.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  In military, legal, and medical traditions, praxis came to
-                  mean practice informed by experience. Judgment applied where
-                  outcomes matter and records endure.
-                </p>
-              </div>
-
-              {/* Casion */}
-              <div className="space-y-6">
-                <h2 className="font-serif text-2xl lg:text-3xl text-foreground">
-                  Casion
-                </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  From the Latin <em>occāsiō</em>: moment, opportunity,
-                  favorable time. Sharing lineage with <em>cadere</em> — to
-                  fall, to happen.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  In classical rhetoric and military theory, occasio referred to
-                  the critical moment when conditions align for decisive action.
-                  Miss the occasio, and the opportunity collapses. Recognize it,
-                  and you shape what follows.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  In French military usage, occasion retained this temporal
-                  precision: the moment requiring judgment, the instant when
-                  hesitation costs more than error.
-                </p>
-              </div>
-            </div>
-
-            {/* Combined Meaning */}
-            <div className="mt-16 pt-16 border-t border-border/50 max-w-3xl">
-              <p className="font-serif text-xl lg:text-2xl text-foreground leading-relaxed text-balance">
-                Together, Praxis Casion signals a firm operating at the
-                intersection of informed action, critical timing, readiness,
-                coordination, and consequence.
+                We operationalize innovation before barriers form.
               </p>
             </div>
           </div>
         </section>
 
         {/* Operating Principles */}
-        <section className="border-b border-border/50 bg-secondary/30">
+        <section className="border-b border-border/50 bg-secondary/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
             <div className="mb-12">
               <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
                 Operating Principles
               </h2>
+              <p className="font-serif text-2xl lg:text-3xl text-foreground leading-tight max-w-2xl text-balance">
+                The values that drive mission success.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
               {principles.map((item) => (
-                <div key={item.principle} className="space-y-3">
+                <div key={item.title} className="space-y-3 p-6 border border-border/50 bg-background">
                   <h3 className="text-foreground font-medium">
-                    {item.principle}
+                    {item.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    {item.explanation}
+                    {item.description}
                   </p>
                 </div>
               ))}
@@ -179,7 +113,7 @@ export default function ApproachPage() {
                 Engagement Model
               </h2>
               <p className="font-serif text-2xl lg:text-3xl text-foreground leading-tight max-w-2xl text-balance">
-                How we work with principals who require our counsel.
+                How We Work With Principals Who Require Mission Success
               </p>
             </div>
 
@@ -187,17 +121,17 @@ export default function ApproachPage() {
               {engagementPhases.map((item, index) => (
                 <div
                   key={item.phase}
-                  className="space-y-4 pb-8 border-b border-border/50 md:border-b-0 last:border-b-0"
+                  className="space-y-4 p-6 border border-border/50"
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-serif text-3xl text-muted-foreground/30">
+                    <span className="font-mono text-3xl text-accent/50">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="text-lg text-foreground font-medium">
                       {item.phase}
                     </h3>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed pl-12">
+                  <p className="text-muted-foreground leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -206,25 +140,38 @@ export default function ApproachPage() {
           </div>
         </section>
 
-        {/* Partnership Reference */}
-        <section className="bg-secondary/30">
+        {/* Why Praxis */}
+        <section className="bg-secondary/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
             <div className="max-w-3xl">
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Praxis Casion operates as a partner firm to{" "}
-                <span className="text-foreground font-medium">
-                  Sloane / Adler
-                </span>
-                .
+              <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-6">
+                Why Praxis Caisson
+              </h2>
+              <p className="font-serif text-xl lg:text-2xl text-foreground leading-relaxed mb-6 text-balance">
+                We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                This is not a rebrand, fork, or aesthetic experiment. It is the
-                same architectural discipline, expressed in a different
-                operational posture. Where Sloane / Adler communicates clarity,
-                daylight, and visible judgment, Praxis Casion communicates
-                judgment before visibility, coordination under uncertainty, and
-                decisive action when timing matters more than explanation.
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You're not buying a capability—you're securing mission success.
               </p>
+              <a
+                href="/contact"
+                className="inline-flex items-center gap-2 text-sm text-foreground hover:text-accent transition-colors"
+              >
+                Start a conversation
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
             </div>
           </div>
         </section>

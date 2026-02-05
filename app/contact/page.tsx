@@ -1,7 +1,6 @@
 "use client";
 
-import React from "react"
-
+import React from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { useState } from "react";
@@ -10,14 +9,16 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     organization: "",
+    email: "",
+    phone: "",
     context: "",
-    secure: false,
+    inquiryType: "partnership",
   });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In production, this would submit to a secure endpoint
+    // In production, this would submit to a secure endpoint with CRM integration
     setSubmitted(true);
   };
 
@@ -25,7 +26,7 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
 
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-24">
         {/* Header */}
         <section className="border-b border-border/50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
@@ -34,12 +35,10 @@ export default function ContactPage() {
                 Contact
               </h1>
               <p className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-balance">
-                Request a conversation.
+                Start a conversation.
               </p>
               <p className="mt-8 text-muted-foreground leading-relaxed max-w-2xl">
-                We do not pursue volume. Engagements begin with a confidential
-                conversation to assess mutual fit. Initial discussions are
-                without obligation.
+                For partnership inquiries, contract discussions, or strategic engagement opportunities, please complete the form below. Our team will respond within two business days.
               </p>
             </div>
           </div>
@@ -49,35 +48,34 @@ export default function ContactPage() {
         <section className="border-b border-border/50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-              {/* Gatekeeping Language */}
-              <div className="space-y-6">
-                <h2 className="font-serif text-xl lg:text-2xl text-foreground">
-                  Before you reach out
-                </h2>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
-                  <p>
-                    We work with a limited number of principals on matters where
-                    judgment, timing, and discretion determine outcome.
-                  </p>
-                  <p>
-                    We do not provide general consulting services. We do not
-                    respond to speculative inquiries or requests for proposals.
-                  </p>
-                  <p>
-                    If your matter requires coordinated action under uncertainty,
-                    or if you face a situation where standard approaches have
-                    failed or will fail, we welcome your inquiry.
-                  </p>
+              {/* Inquiry Types */}
+              <div className="space-y-8">
+                <div className="space-y-6">
+                  <h2 className="font-serif text-xl lg:text-2xl text-foreground">
+                    How We Can Help
+                  </h2>
+                  <div className="space-y-4 text-muted-foreground leading-relaxed">
+                    <div className="p-4 border border-border/50 bg-secondary/20">
+                      <h3 className="text-foreground font-medium mb-2">Partnership Inquiries</h3>
+                      <p className="text-sm">For organizations seeking to integrate our capabilities into mission-critical programs.</p>
+                    </div>
+                    <div className="p-4 border border-border/50 bg-secondary/20">
+                      <h3 className="text-foreground font-medium mb-2">Contract Opportunities</h3>
+                      <p className="text-sm">For government program offices and prime contractors exploring teaming arrangements.</p>
+                    </div>
+                    <div className="p-4 border border-border/50 bg-secondary/20">
+                      <h3 className="text-foreground font-medium mb-2">Venture Integration</h3>
+                      <p className="text-sm">For technology companies seeking pathways to federal adoption.</p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-6 border-t border-border/50">
                   <h3 className="text-sm font-medium text-foreground mb-3">
-                    Response Timing
+                    Response Commitment
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    We review all inquiries personally. You will receive a
-                    response within five business days indicating whether we can
-                    be of assistance.
+                    All inquiries are reviewed by our principals team. You will receive a response within two business days with next steps or a scheduled discussion.
                   </p>
                 </div>
               </div>
@@ -85,59 +83,123 @@ export default function ContactPage() {
               {/* Form */}
               <div>
                 {submitted ? (
-                  <div className="bg-secondary/50 p-8 space-y-4">
+                  <div className="bg-accent/10 border border-accent/30 p-8 space-y-4">
                     <h3 className="font-serif text-xl text-foreground">
                       Inquiry received.
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      We will review your inquiry and respond within five
-                      business days. All communications are treated as
-                      confidential.
+                      Thank you for your interest in Praxis Caisson. Our team will review your inquiry and respond within two business days.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-2">
                       <label
-                        htmlFor="name"
+                        htmlFor="inquiryType"
                         className="text-sm text-foreground block"
                       >
-                        Name
+                        Inquiry Type
                       </label>
-                      <input
-                        type="text"
-                        id="name"
-                        required
-                        value={formData.name}
+                      <select
+                        id="inquiryType"
+                        value={formData.inquiryType}
                         onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
+                          setFormData({ ...formData, inquiryType: e.target.value })
                         }
-                        className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent"
-                        placeholder="Your name"
-                      />
+                        className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground focus:outline-none focus:ring-1 focus:ring-accent"
+                      >
+                        <option value="partnership">Partnership Inquiry</option>
+                        <option value="contract">Contract Opportunity</option>
+                        <option value="venture">Venture Integration</option>
+                        <option value="other">Other</option>
+                      </select>
                     </div>
 
-                    <div className="space-y-2">
-                      <label
-                        htmlFor="organization"
-                        className="text-sm text-foreground block"
-                      >
-                        Organization{" "}
-                        <span className="text-muted-foreground">(optional)</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="organization"
-                        value={formData.organization}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            organization: e.target.value,
-                          })
-                        }
-                        className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent"
-                        placeholder="Your organization"
-                      />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="name"
+                          className="text-sm text-foreground block"
+                        >
+                          Name
+                        </label>
+                        <input
+                          type="text"
+                          id="name"
+                          required
+                          value={formData.name}
+                          onChange={(e) =>
+                            setFormData({ ...formData, name: e.target.value })
+                          }
+                          className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent"
+                          placeholder="Your name"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="organization"
+                          className="text-sm text-foreground block"
+                        >
+                          Organization
+                        </label>
+                        <input
+                          type="text"
+                          id="organization"
+                          required
+                          value={formData.organization}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              organization: e.target.value,
+                            })
+                          }
+                          className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent"
+                          placeholder="Your organization"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="email"
+                          className="text-sm text-foreground block"
+                        >
+                          Email
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) =>
+                            setFormData({ ...formData, email: e.target.value })
+                          }
+                          className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent"
+                          placeholder="you@organization.com"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="phone"
+                          className="text-sm text-foreground block"
+                        >
+                          Phone{" "}
+                          <span className="text-muted-foreground">(optional)</span>
+                        </label>
+                        <input
+                          type="tel"
+                          id="phone"
+                          value={formData.phone}
+                          onChange={(e) =>
+                            setFormData({ ...formData, phone: e.target.value })
+                          }
+                          className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent"
+                          placeholder="+1 (555) 000-0000"
+                        />
+                      </div>
                     </div>
 
                     <div className="space-y-2">
@@ -145,7 +207,7 @@ export default function ContactPage() {
                         htmlFor="context"
                         className="text-sm text-foreground block"
                       >
-                        Context
+                        Mission Context
                       </label>
                       <textarea
                         id="context"
@@ -156,35 +218,16 @@ export default function ContactPage() {
                           setFormData({ ...formData, context: e.target.value })
                         }
                         className="w-full bg-secondary/50 border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent resize-none"
-                        placeholder="Brief description of the matter. Include only what is necessary to assess fit."
+                        placeholder="Describe your mission requirements, timeline, and how we might support your objectives."
                       />
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <input
-                        type="checkbox"
-                        id="secure"
-                        checked={formData.secure}
-                        onChange={(e) =>
-                          setFormData({ ...formData, secure: e.target.checked })
-                        }
-                        className="mt-1 w-4 h-4 bg-secondary/50 border border-border text-accent focus:ring-accent"
-                      />
-                      <label
-                        htmlFor="secure"
-                        className="text-sm text-muted-foreground"
-                      >
-                        I require secure communication. Please provide
-                        alternative contact methods in your response.
-                      </label>
                     </div>
 
                     <div className="pt-4">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200"
+                        className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200"
                       >
-                        Submit inquiry
+                        Submit Inquiry
                         <svg
                           className="w-4 h-4"
                           fill="none"
@@ -202,8 +245,7 @@ export default function ContactPage() {
                     </div>
 
                     <p className="text-xs text-muted-foreground pt-4">
-                      All inquiries are confidential. We do not share contact
-                      information with third parties.
+                      Your information is handled securely and will not be shared with third parties. By submitting, you agree to be contacted regarding your inquiry.
                     </p>
                   </form>
                 )}
@@ -212,18 +254,26 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Alternative Contact */}
-        <section className="bg-secondary/30">
+        {/* Additional Info */}
+        <section className="bg-secondary/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
-            <div className="max-w-2xl">
-              <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
-                Referrals
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                If you have been referred by an existing client or principal,
-                please indicate this in your inquiry. Referred matters receive
-                priority review.
-              </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
+                  General Inquiries
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  For general information about Praxis Caisson Defense Technologies, please use the form above or reach out through official channels.
+                </p>
+              </div>
+              <div>
+                <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
+                  Careers
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  We are always interested in connecting with professionals who share our commitment to mission success. Include "Career Inquiry" in your submission.
+                </p>
+              </div>
             </div>
           </div>
         </section>
