@@ -41,11 +41,6 @@ export default function HomePage() {
         {/* Hero Section */}
         <section className="min-h-screen flex flex-col justify-center pt-24">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
-            {/* World Clocks - Situation Room */}
-            <div className="mb-16 lg:mb-24">
-              <WorldClocks />
-            </div>
-
             <div className="max-w-4xl mx-auto text-center">
               {/* Subtext Under Logo */}
               <p className="text-sm text-muted-foreground uppercase tracking-widest mb-8">
@@ -223,6 +218,11 @@ export default function HomePage() {
                   />
                 </svg>
               </Link>
+
+              {/* World Clocks - Situation Room */}
+              <div className="mt-16">
+                <WorldClocks />
+              </div>
             </div>
           </div>
         </section>
