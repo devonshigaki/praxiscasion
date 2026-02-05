@@ -188,7 +188,7 @@ export default function HomePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="border-t border-border/50 bg-accent/10">
+        <section className="border-t border-border/50 bg-secondary/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
             <div className="max-w-3xl mx-auto text-center">
               {/* Subtext Above Clocks */}
