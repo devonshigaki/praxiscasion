@@ -42,11 +42,6 @@ export default function HomePage() {
         <section className="min-h-screen flex flex-col justify-center pt-24">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
             <div className="max-w-4xl mx-auto text-center">
-              {/* Subtext Under Logo */}
-              <p className="text-sm text-muted-foreground uppercase tracking-widest mb-8">
-                We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
-              </p>
-
               {/* Hero Headline */}
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-tight text-balance">
                 Command the Future. Own the Advantage. Together, We Master the Mission.
@@ -220,9 +215,14 @@ export default function HomePage() {
               </Link>
 
               {/* World Clocks - Situation Room */}
-              <div className="mt-16">
+              <div className="mt-16 mb-12">
                 <WorldClocks />
               </div>
+
+              {/* Subtext Under Clocks */}
+              <p className="text-sm text-muted-foreground uppercase tracking-widest">
+                We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
+              </p>
             </div>
           </div>
         </section>
