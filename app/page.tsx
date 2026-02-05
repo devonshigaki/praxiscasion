@@ -191,15 +191,15 @@ export default function HomePage() {
         <section className="border-t border-border/50 bg-accent/10">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
             <div className="max-w-3xl mx-auto text-center">
+              {/* Subtext Above Clocks */}
+              <p className="text-sm text-muted-foreground uppercase tracking-widest mb-12">
+                We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
+              </p>
+
               {/* World Clocks - Situation Room */}
               <div className="mb-12">
                 <WorldClocks />
               </div>
-
-              {/* Subtext Under Clocks */}
-              <p className="text-sm text-muted-foreground uppercase tracking-widest mb-12">
-                We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
-              </p>
 
               <p className="font-serif text-2xl md:text-3xl lg:text-4xl leading-tight mb-8 text-balance">
                 Ready to secure mission success?
