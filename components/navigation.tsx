@@ -21,25 +21,33 @@ export function Navigation() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50">
       {/* Top Banner with Flag */}
       <div className="border-b border-border/30 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-1.5">
-          <div className="flex items-center justify-center gap-2">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-2">
+          <div className="flex items-center justify-center gap-2.5">
             <svg
-              className="w-3.5 h-2.5"
-              viewBox="0 0 7410 3900"
+              className="w-4 h-3"
+              viewBox="0 0 960 630"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <clipPath id="s">
-                <path d="M0,0 v3900 h7410 v-3900 z" />
-              </clipPath>
-              <clipPath id="t">
-                <path d="M3705,1950 h3705 v1950 h-3705 z" />
-              </clipPath>
-              <path d="M0,0 v3900 h7410 v-3900 z" fill="#b22234" />
-              <path
-                d="M0,300 h7410 v600 h-7410 z M0,900 h7410 v600 h-7410 z M0,1500 h7410 v600 h-7410 z M0,2100 h7410 v600 h-7410 z M0,2700 h7410 v600 h-7410 z M0,3300 h7410 v600 h-7410 z"
-                fill="#fff"
-              />
-              <path d="M0,0 h2964 v2100 h-2964 z" fill="#3c3b6b" />
+              {/* Red stripes */}
+              <rect width="960" height="630" fill="#b22234" />
+              {/* White stripes */}
+              <rect y="60" width="960" height="60" fill="#fff" />
+              <rect y="180" width="960" height="60" fill="#fff" />
+              <rect y="300" width="960" height="60" fill="#fff" />
+              <rect y="420" width="960" height="60" fill="#fff" />
+              <rect y="540" width="960" height="60" fill="#fff" />
+              {/* Blue canton */}
+              <rect width="384" height="315" fill="#3c3b6b" />
+              {/* Stars - 6 visible stars in simplified pattern */}
+              <circle cx="75" cy="55" r="11" fill="#fff" />
+              <circle cx="190" cy="55" r="11" fill="#fff" />
+              <circle cx="305" cy="55" r="11" fill="#fff" />
+              <circle cx="75" cy="155" r="11" fill="#fff" />
+              <circle cx="190" cy="155" r="11" fill="#fff" />
+              <circle cx="305" cy="155" r="11" fill="#fff" />
+              <circle cx="75" cy="255" r="11" fill="#fff" />
+              <circle cx="190" cy="255" r="11" fill="#fff" />
+              <circle cx="305" cy="255" r="11" fill="#fff" />
             </svg>
             <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
               PRAXIS-Casion Defense Technologies
