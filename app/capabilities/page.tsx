@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Capabilities | Praxis Caisson Defense Technologies",
+  title: "Capabilities | Praxis Casion Defense Technologies",
   description:
     "Enterprise Readiness, Strategic Communication, Venture Integration, and Healthcare Delivery Enablement.",
 };
@@ -13,13 +13,13 @@ const capabilities = [
     num: "01",
     title: "Enterprise Readiness",
     descriptor: "Functions designed, aligned, and validated ahead of operational demand.",
-    body: "Praxis builds the foundational systems that allow organizations to anticipate complexity and act with speed and confidence. By integrating decision data, execution workflows, and secure governance under disciplined technical program management, we enable scenario planning, synchronized command across distributed teams, and rapid activation—ensuring readiness exists before it is needed.",
+    body: "Praxis builds the foundational systems that allow organizations to anticipate complexity and act with speed and confidence. By integrating decision data, execution workflows, and secure governance under disciplined technical program management, we enable scenario planning, synchronized command across distributed teams, and rapid activation, ensuring readiness exists before it is needed.",
   },
   {
     num: "02",
     title: "Strategic Communication",
     descriptor: "Messaging frameworks established before alignment is required.",
-    body: "Praxis builds communication structures that connect operational reality to strategic intent. By shaping clear narratives, aligning stakeholder understanding, and enabling two-way information flow, we support scenario-based planning, leadership alignment across organizations, and timely engagement—ensuring communication drives coordinated action rather than reaction.",
+    body: "Praxis builds communication structures that connect operational reality to strategic intent. By shaping clear narratives, aligning stakeholder understanding, and enabling two-way information flow, we support scenario-based planning, leadership alignment across organizations, and timely engagement, ensuring communication drives coordinated action rather than reaction.",
   },
   {
     num: "03",
@@ -31,7 +31,7 @@ const capabilities = [
     num: "04",
     title: "Healthcare Delivery Enablement",
     descriptor: "Technology that prioritizes care delivery over administrative burden.",
-    body: "Praxis designs and integrates digital solutions that directly support veterans and the professionals who serve them. By equipping social workers, clinicians, and care teams with intelligent case management platforms, robotics, and inclusive AI, we reduce administrative friction, apply predictive insights, minimize error, and return time to patient care—improving outcomes while increasing trust and confidence across the care ecosystem.",
+    body: "Praxis designs and integrates digital solutions that directly support veterans and the professionals who serve them. By equipping social workers, clinicians, and care teams with intelligent case management platforms, robotics, and inclusive AI, we reduce administrative friction, apply predictive insights, minimize error, and return time to patient care, improving outcomes while increasing trust and confidence across the care ecosystem.",
   },
 ];
 

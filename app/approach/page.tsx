@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Approach | Praxis Caisson Defense Technologies",
+  title: "Approach | Praxis Casion Defense Technologies",
   description:
     "Our doctrine and operating principles. We operationalize innovation before barriers form.",
 };
@@ -145,13 +145,13 @@ export default function ApproachPage() {
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
             <div className="max-w-3xl">
               <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-6">
-                Why Praxis Caisson
+                Why Praxis Casion
               </h2>
               <p className="font-serif text-xl lg:text-2xl text-foreground leading-relaxed mb-6 text-balance">
                 We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You're not buying a capability—you're securing mission success.
+                Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You are not buying a capability. You are securing mission success.
               </p>
               <a
                 href="/contact"

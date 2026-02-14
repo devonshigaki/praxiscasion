@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Principals | Praxis Caisson Defense Technologies",
+  title: "Principals | Praxis Casion Defense Technologies",
   description:
     "Leadership with experience in defense, technology, government, and healthcare systems.",
 };

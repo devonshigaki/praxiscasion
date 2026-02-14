@@ -19,12 +19,40 @@ export function Navigation() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50">
-      {/* Top Banner */}
+      {/* Top Banner with Flag */}
       <div className="border-b border-border/30 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-1.5">
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground text-center">
-            PRAXIS-Caisson Defense Technologies
-          </p>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-2">
+          <div className="flex items-center justify-center gap-2.5">
+            <svg
+              className="w-4 h-3"
+              viewBox="0 0 960 630"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {/* Red stripes */}
+              <rect width="960" height="630" fill="#b22234" />
+              {/* White stripes */}
+              <rect y="60" width="960" height="60" fill="#fff" />
+              <rect y="180" width="960" height="60" fill="#fff" />
+              <rect y="300" width="960" height="60" fill="#fff" />
+              <rect y="420" width="960" height="60" fill="#fff" />
+              <rect y="540" width="960" height="60" fill="#fff" />
+              {/* Blue canton */}
+              <rect width="384" height="315" fill="#3c3b6b" />
+              {/* Stars - 6 visible stars in simplified pattern */}
+              <circle cx="75" cy="55" r="11" fill="#fff" />
+              <circle cx="190" cy="55" r="11" fill="#fff" />
+              <circle cx="305" cy="55" r="11" fill="#fff" />
+              <circle cx="75" cy="155" r="11" fill="#fff" />
+              <circle cx="190" cy="155" r="11" fill="#fff" />
+              <circle cx="305" cy="155" r="11" fill="#fff" />
+              <circle cx="75" cy="255" r="11" fill="#fff" />
+              <circle cx="190" cy="255" r="11" fill="#fff" />
+              <circle cx="305" cy="255" r="11" fill="#fff" />
+            </svg>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              PRAXIS-Casion Defense Technologies
+            </p>
+          </div>
         </div>
       </div>
 
@@ -33,7 +61,7 @@ export function Navigation() {
           {/* Logo - Significantly larger */}
           <Link href="/" className="flex items-center gap-2">
             <span className="font-serif text-2xl lg:text-3xl tracking-tight text-foreground">
-              Praxis Caisson
+              Praxis Casion
             </span>
           </Link>
 
