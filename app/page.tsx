@@ -105,7 +105,7 @@ export default function HomePage() {
                   key={cap.title}
                   className="group relative p-6 border border-border/50 bg-background hover:border-accent/50 transition-colors"
                 >
-                  <span className="font-mono text-3xl text-accent/40 block mb-4">
+                  <span className="font-mono text-3xl text-accent block mb-4">
                     {cap.num}
                   </span>
                   <h3 className="text-lg font-medium mb-3 text-foreground">
