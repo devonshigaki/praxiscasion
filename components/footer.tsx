@@ -8,7 +8,7 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <span className="font-serif text-xl tracking-tight text-foreground">
-              Praxis Caisson
+              Praxis Casion
             </span>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               Command the Future. Own the Advantage. Together, We Master the Mission.
@@ -67,7 +67,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">
-            PRAXIS-Caisson Defense Technologies. All rights reserved.
+            PRAXIS-Casion Defense Technologies. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link

@@ -23,7 +23,7 @@ export function Navigation() {
       <div className="border-b border-border/30 bg-secondary/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-1.5">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground text-center">
-            PRAXIS-Caisson Defense Technologies
+            PRAXIS-Casion Defense Technologies
           </p>
         </div>
       </div>
@@ -33,7 +33,7 @@ export function Navigation() {
           {/* Logo - Significantly larger */}
           <Link href="/" className="flex items-center gap-2">
             <span className="font-serif text-2xl lg:text-3xl tracking-tight text-foreground">
-              Praxis Caisson
+              Praxis Casion
             </span>
           </Link>
 

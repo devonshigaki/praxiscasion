@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Praxis Caisson Defense Technologies",
+  title: "Praxis Casion Defense Technologies",
   description:
     "We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support. Command the Future. Own the Advantage.",
   keywords: [

@@ -88,7 +88,7 @@ export default function ContactPage() {
                       Inquiry received.
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      Thank you for your interest in Praxis Caisson. Our team will review your inquiry and respond within two business days.
+                      Thank you for your interest in Praxis Casion. Our team will review your inquiry and respond within two business days.
                     </p>
                   </div>
                 ) : (
@@ -263,7 +263,7 @@ export default function ContactPage() {
                   General Inquiries
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  For general information about Praxis Caisson Defense Technologies, please use the form above or reach out through official channels.
+                  For general information about Praxis Casion Defense Technologies, please use the form above or reach out through official channels.
                 </p>
               </div>
               <div>

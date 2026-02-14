@@ -29,7 +29,10 @@ const capabilities = [
 const principles = [
   { title: "Bias for Action", description: "Progress is created by decisive movement, not prolonged deliberation." },
   { title: "Speed with Discipline", description: "Efficiency matters, but speed must be intentional, structured, and repeatable." },
-  { title: "Radical Collaboration", description: "Cross-functional collaboration and open information flow are essential." },
+  { title: "Professional Conduct as a Baseline", description: "Mission success depends on disciplined, respectful, and ethical engagement." },
+  { title: "Radical Collaboration", description: "Cross-functional collaboration and open information flow are essential to breaking silos and accelerating outcomes." },
+  { title: "Shared Understanding, Shared Ownership", description: "Clear communication and transparency align teams and drive collective accountability." },
+  { title: "Pursuit of the Unreasonable", description: "Meaningful innovation comes from those willing to attempt what others consider impossible." },
 ];
 
 export default function HomePage() {
@@ -49,7 +52,7 @@ export default function HomePage() {
 
               {/* Primary Statement */}
               <p className="mt-10 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You're not buying a capability—you're securing mission success.
+                Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You are not buying a capability. You are securing mission success.
               </p>
 
               {/* CTA */}
