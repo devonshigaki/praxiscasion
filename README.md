@@ -25,8 +25,8 @@ Defense technology consulting firm website featuring a dark-first "command cente
 - [Deployment](#deployment)
 - [Environment Variables](#environment-variables)
 - [CMS Integration](#cms-integration)
+- [n8n Automation](#n8n-automation)
 - [Webhook Endpoints](#webhook-endpoints)
-- [Automation Workflows](#automation-workflows)
 - [Security](#security)
 - [Accessibility](#accessibility)
 - [Project Structure](#project-structure)
@@ -121,6 +121,7 @@ Content Editor → Strapi CMS → Webhook → Next.js API → n8n Automation
 | Styling | Tailwind CSS | 4.1.9 |
 | UI Components | shadcn/ui | Latest |
 | CMS | Strapi | v5 |
+| Automation | n8n | Cloud/Self-hosted |
 | Icons | Lucide React | ^0.454.0 |
 | Fonts | Google Fonts (next/font) | - |
 | Validation | Zod | ^3.25.76 |
@@ -138,6 +139,7 @@ Content Editor → Strapi CMS → Webhook → Next.js API → n8n Automation
 - npm or pnpm
 - Google Cloud SDK (for GCP deployment)
 - Strapi CMS instance (local or cloud)
+- n8n instance (cloud or self-hosted)
 
 ### Installation
 ```bash
@@ -162,9 +164,21 @@ STRAPI_API_TOKEN=your_strapi_api_token_here
 # Required: Site password
 SITE_PASSWORD=your-secure-password
 
-# Optional: n8n webhooks
+# Required: n8n integration
+N8N_BASE_URL=https://automation.praxiscasion.com
+N8N_API_KEY=n8n_api_your_key_here
 N8N_WEBHOOK_URL=https://automation.praxiscasion.com/webhook/contact
+N8N_WEBHOOK_SECRET=your-webhook-secret-key
 N8N_CONTENT_WEBHOOK_URL=https://automation.praxiscasion.com/webhook/content-publish
+
+# Optional: Third-party integrations via n8n
+MAILCHIMP_API_KEY=your_mailchimp_api_key
+MAILCHIMP_AUDIENCE_ID=your_audience_id
+HUBSPOT_API_KEY=your_hubspot_api_key
+AIRTABLE_API_KEY=pat_your_airtable_token
+AIRTABLE_BASE_ID=app_your_base_id
+GMAIL_USER=notifications@praxiscasion.com
+GMAIL_APP_PASSWORD=your_gmail_app_password
 ```
 
 ---
@@ -228,15 +242,37 @@ gcloud run deploy praxis-casion \
 
 ## Environment Variables
 
+### Core Configuration
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `SITE_PASSWORD` | No | `password123!` | Access password |
 | `STRAPI_URL` | **Yes** | `http://localhost:1337` | Strapi CMS API URL |
 | `STRAPI_API_TOKEN` | **Yes** | - | Strapi API token for read operations |
 | `STRAPI_WEBHOOK_SECRET` | No | - | Secret for verifying Strapi webhooks |
+
+### n8n Automation
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `N8N_BASE_URL` | No | - | n8n instance base URL |
+| `N8N_API_KEY` | No | - | n8n API key for programmatic access |
 | `N8N_WEBHOOK_URL` | No | - | n8n webhook URL for contact forms |
 | `N8N_WEBHOOK_SECRET` | No | - | Webhook secret for verification |
 | `N8N_CONTENT_WEBHOOK_URL` | No | - | n8n webhook for CMS content distribution |
+
+### Third-Party Integrations (via n8n)
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `MAILCHIMP_API_KEY` | No | - | Mailchimp API key for email marketing |
+| `MAILCHIMP_AUDIENCE_ID` | No | - | Mailchimp audience/list ID |
+| `HUBSPOT_API_KEY` | No | - | HubSpot API key for CRM integration |
+| `AIRTABLE_API_KEY` | No | - | Airtable Personal Access Token |
+| `AIRTABLE_BASE_ID` | No | - | Airtable base ID |
+| `GMAIL_USER` | No | - | Gmail address for notifications |
+| `GMAIL_APP_PASSWORD` | No | - | Gmail App Password |
+
+### Infrastructure
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
 | `CSRF_SECRET` | No | - | CSRF protection secret (generate with `openssl rand -base64 32`) |
 | `RESEND_API_KEY` | No | - | Resend API key for email notifications |
 | `CONTACT_EMAIL` | No | `contact@praxiscasion.com` | Notification email address |
@@ -286,6 +322,57 @@ CMS client is configured in `lib/strapi.ts`:
 ```typescript
 const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337';
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+```
+
+---
+
+## n8n Automation
+
+The website integrates with [n8n](https://n8n.io/) for workflow automation. See [docs/N8N_INTEGRATION.md](docs/N8N_INTEGRATION.md) for detailed documentation.
+
+### Overview
+
+n8n enables automated workflows for:
+- **Contact Form Processing**: Lead scoring, CRM updates, email notifications
+- **Content Distribution**: Auto-share blog posts to social media
+- **Email Marketing**: Mailchimp list management
+- **CRM Integration**: HubSpot contact synchronization
+- **Database Operations**: Airtable record management
+
+### Quick Start
+
+1. **Configure n8n credentials** in `.env.local`:
+```bash
+N8N_BASE_URL=https://your-n8n-instance.com
+N8N_API_KEY=n8n_api_your_key_here
+N8N_WEBHOOK_URL=https://your-n8n-instance.com/webhook/contact
+N8N_WEBHOOK_SECRET=your-secret
+```
+
+2. **Import workflows** from the `workflows/` directory into your n8n instance
+
+3. **Configure third-party credentials** in n8n (Mailchimp, HubSpot, etc.)
+
+### Available n8n Client Utilities
+
+The `lib/n8n.ts` module provides:
+
+```typescript
+// Trigger contact form workflow
+import { triggerContactWorkflow } from '@/lib/n8n';
+await triggerContactWorkflow(payload);
+
+// Trigger content publish workflow
+import { triggerContentWorkflow } from '@/lib/n8n';
+await triggerContentWorkflow(payload);
+
+// Execute workflow by ID (requires N8N_API_KEY)
+import { executeWorkflow } from '@/lib/n8n';
+await executeWorkflow('workflow-id', data);
+
+// Check n8n health
+import { checkN8nHealth } from '@/lib/n8n';
+const health = await checkN8nHealth();
 ```
 
 ---
@@ -349,24 +436,40 @@ Receives webhooks from Strapi CMS when content is published/updated.
 
 Contact form submission endpoint with n8n integration.
 
+**n8n Payload:**
+```json
+{
+  "formData": {
+    "name": "John Doe",
+    "organization": "Acme Corp",
+    "email": "john@example.com",
+    "phone": "+1-555-0123",
+    "context": "Mission details...",
+    "inquiryType": "partnership"
+  },
+  "meta": {
+    "source": "praxis-casion",
+    "formId": "contact",
+    "timestamp": "2025-03-04T...",
+    "ipAddress": "192.168.1.1",
+    "userAgent": "Mozilla/5.0..."
+  }
+}
+```
+
+### POST /api/n8n/trigger
+
+Generic endpoint to trigger n8n workflows programmatically.
+
+**Modes:**
+- **Webhook Mode**: Trigger via webhook URL
+- **API Mode**: Execute workflow by ID (requires `N8N_API_KEY`)
+
+See [docs/N8N_INTEGRATION.md](docs/N8N_INTEGRATION.md) for detailed API documentation.
+
 ### POST /api/auth/verify
 
 Password verification for site access.
-
----
-
-## Automation Workflows
-
-Three n8n workflows included:
-
-| Workflow | File | Purpose |
-|----------|------|---------|
-| Contact Form | `n8n-workflow-contact-form.json` | Process inquiries, defense contractor lead scoring |
-| Email Processing | `n8n-workflow-email-processing.json` | Handle contact@ email inbox |
-| Social Media | `n8n-workflow-social-media-automation.json` | Defense tech content automation |
-| Content Distribution | Strapi webhook → n8n | Auto-distribute published posts |
-
-**Lead Scoring Criteria**: Optimized for defense contractors, government agencies, federal contractors, and mission-critical technology partners.
 
 ---
 
@@ -423,6 +526,7 @@ praxiscasion-website/
 │   └── api/                      # API routes (non-localized)
 │       ├── contact/route.ts      # Contact form handler
 │       ├── strapi-webhook/route.ts # Strapi CMS webhook
+│       ├── n8n/trigger/route.ts  # n8n workflow trigger
 │       └── auth/
 │           ├── verify/route.ts   # Password verification
 │           └── logout/route.ts   # Logout handler
@@ -435,6 +539,7 @@ praxiscasion-website/
 ├── lib/                          # Utility libraries
 │   ├── utils.ts                  # Utilities
 │   ├── strapi.ts                 # Strapi CMS client
+│   ├── n8n.ts                    # n8n client utilities
 │   ├── csrf.ts                   # CSRF protection
 │   ├── rate-limit.ts             # Rate limiting
 │   └── db/                       # Database client (GCP Cloud SQL)
@@ -454,6 +559,7 @@ praxiscasion-website/
 │   ├── API.md                    # API documentation
 │   ├── ARCHITECTURE.md           # Architecture overview
 │   ├── DEPLOYMENT.md             # Deployment guide
+│   ├── N8N_INTEGRATION.md        # n8n automation guide
 │   └── ...
 ├── middleware.ts                 # Auth middleware + i18n routing
 ├── instrumentation.ts            # Server instrumentation (Sentry ready)
@@ -473,7 +579,7 @@ praxiscasion-website/
 |--------|---------|
 | `messages/` | Internationalization translations (JSON) for English, Spanish, French |
 | `i18n/` | next-intl configuration files for routing and locale management |
-| `lib/` | Utility libraries including Strapi CMS client |
+| `lib/` | Utility libraries including Strapi CMS and n8n clients |
 | `lib/db/` | GCP Cloud SQL PostgreSQL connection pool configuration |
 | `database/` | SQL migrations and database setup documentation |
 | `workflows/` | n8n automation workflow JSON files |
@@ -481,4 +587,4 @@ praxiscasion-website/
 
 ---
 
-*Built with Next.js 16, React 19, Tailwind CSS, and Strapi v5*
+*Built with Next.js 16, React 19, Tailwind CSS, Strapi v5, and n8n*

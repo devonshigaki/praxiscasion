@@ -1,5 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { 
+  triggerContentWorkflow, 
+  buildContentPayload,
+  isN8nContentConfigured 
+} from '@/lib/n8n';
 
+/**
+ * POST /api/strapi-webhook
+ * 
+ * Receives webhooks from Strapi CMS when content is published/updated.
+ * Forwards the content data to n8n for automation workflows (email notifications,
+ * social media posting, content distribution, etc.)
+ * 
+ * Headers:
+ * - x-strapi-webhook-secret: Optional webhook secret for verification
+ * 
+ * Payload (from Strapi):
+ * {
+ *   "event": "entry.publish",
+ *   "model": "post",
+ *   "entry": { ...post data... }
+ * }
+ */
 export async function POST(request: NextRequest) {
   try {
     // Verify webhook secret if configured
@@ -22,7 +44,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Only process create and update events
+    // Only process create, update, and publish events
     if (!event || (!event.includes('create') && !event.includes('update') && !event.includes('publish'))) {
       return NextResponse.json({ 
         message: 'Not a content publish event, skipping',
@@ -30,47 +52,34 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const n8nPayload = {
-      post: {
-        id: entry.id,
-        documentId: entry.documentId,
-        title: entry.title,
-        slug: entry.slug,
-        excerpt: entry.excerpt,
-        url: `${process.env.NEXT_PUBLIC_SITE_URL}/posts/${entry.slug}`,
-        status: entry.status,
-        publishedAt: entry.publishedAt,
-        updatedAt: entry.updatedAt,
-      },
-      meta: {
-        source: 'strapi-cms',
-        site: 'praxiscasion',
-        timestamp: new Date().toISOString(),
-        webhookType: event,
-        model: model,
-      },
-    };
+    // Build the standardized payload using the n8n utility
+    const n8nPayload = buildContentPayload(entry, event, model);
 
-    const n8nWebhookUrl = process.env.N8N_CONTENT_WEBHOOK_URL;
-    if (n8nWebhookUrl) {
-      const n8nResponse = await fetch(n8nWebhookUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Webhook-Secret': process.env.N8N_WEBHOOK_SECRET || '',
-        },
-        body: JSON.stringify(n8nPayload),
-      });
+    // Forward to n8n if configured
+    if (isN8nContentConfigured()) {
+      const result = await triggerContentWorkflow(n8nPayload);
 
-      if (!n8nResponse.ok) {
-        console.error('n8n webhook failed:', await n8nResponse.text());
-        return NextResponse.json({ error: 'Failed to notify n8n' }, { status: 500 });
+      if (!result.success) {
+        console.error('n8n webhook failed:', result.error);
+        return NextResponse.json({ 
+          error: 'Failed to forward to n8n',
+          details: result.error 
+        }, { status: 500 });
       }
+
+      return NextResponse.json({
+        success: true,
+        message: 'Post processed and sent to n8n',
+        postId: entry.id,
+        documentId: entry.documentId,
+        n8nResponse: result.data,
+      });
     }
 
+    // n8n not configured, just acknowledge receipt
     return NextResponse.json({
       success: true,
-      message: 'Post processed and sent to n8n',
+      message: 'Post processed (n8n not configured)',
       postId: entry.id,
       documentId: entry.documentId,
     });
@@ -81,6 +90,24 @@ export async function POST(request: NextRequest) {
   }
 }
 
+/**
+ * GET /api/strapi-webhook
+ * 
+ * Health check endpoint for the Strapi webhook
+ */
 export async function GET(request: NextRequest) {
-  return NextResponse.json({ status: 'Strapi webhook endpoint active' });
+  return NextResponse.json({ 
+    status: 'Strapi webhook endpoint active',
+    n8nConfigured: isN8nContentConfigured(),
+    timestamp: new Date().toISOString(),
+  });
+}
+
+/**
+ * HEAD /api/strapi-webhook
+ * 
+ * Lightweight health check for monitoring
+ */
+export async function HEAD() {
+  return new NextResponse(null, { status: 200 });
 }
