@@ -36,5 +36,79 @@
     "submit": "Soumettre",
     "cancel": "Annuler",
     "loading": "Chargement..."
+  },
+  "home": {
+    "hero": {
+      "title": "Maîtrisez l'Avenir. Possédez l'Avantage. Ensemble, Nous Maîtrisons la Mission.",
+      "description": "Praxis fait le lien entre le gouvernement, les innovateurs et les opérateurs pour réduire les risques technologiques et respecter la mission, le calendrier et les coûts. Vous n'achetez pas une capacité. Vous assurez le succès de la mission.",
+      "cta_primary": "Demander une Consultation de Partenariat",
+      "cta_secondary": "Voir les Capacités"
+    },
+    "capabilities": {
+      "section_title": "Capacités",
+      "section_description": "Nous opérationnalisons l'innovation avant que les barrières ne se forment.",
+      "view_all": "Voir toutes les capacités",
+      "items": [
+        {
+          "title": "Préparation Entreprise",
+          "description": "Fonctions conçues, alignées et validées avant la demande opérationnelle."
+        },
+        {
+          "title": "Communication Stratégique",
+          "description": "Cadres de messagerie établis avant que l'alignement ne soit requis."
+        },
+        {
+          "title": "Intégration d'Entreprise",
+          "description": "Innovation commerciale traduite en solutions gouvernementales déployables."
+        },
+        {
+          "title": "Prestation de Soins de Santé",
+          "description": "Technologie qui privilégie la prestation de soins plutôt que la charge administrative."
+        }
+      ]
+    },
+    "principles": {
+      "section_title": "Principes d'Opération",
+      "section_description": "Comment nous assurons le succès de la mission.",
+      "cta": "Notre approche",
+      "items": [
+        {
+          "title": "Penchant pour l'Action",
+          "description": "Le progrès est créé par le mouvement décisif, pas par la délibération prolongée."
+        },
+        {
+          "title": "Vitesse avec Discipline",
+          "description": "L'efficacité compte, mais la vitesse doit être intentionnelle, structurée et reproductible."
+        },
+        {
+          "title": "Conduite Professionnelle comme Référence",
+          "description": "Le succès de la mission dépend d'un engagement discipliné, respectueux et éthique."
+        },
+        {
+          "title": "Collaboration Radicale",
+          "description": "La collaboration multifonctionnelle et le flux ouvert d'informations sont essentiels pour briser les silos et accélérer les résultats."
+        },
+        {
+          "title": "Compréhension Partagée, Propriété Partagée",
+          "description": "Une communication claire et la transparence alignent les équipes et favorisent la responsabilité collective."
+        },
+        {
+          "title": "Recherche de l'Irraisonnable",
+          "description": "L'innovation significative vient de ceux qui sont prêts à tenter ce que d'autres considèrent comme impossible."
+        }
+      ]
+    },
+    "cta": {
+      "subtext": "Nous servons de pont essentiel entre les bureaux de programmes gouvernementaux, les développeurs de technologies innovantes et les utilisateurs finaux qu'ils soutiennent.",
+      "title": "Prêt à assurer le succès de la mission ?",
+      "button": "Démarrer une Conversation"
+    },
+    "clocks": {
+      "washington": "WASHINGTON D.C.",
+      "utc": "UTC/ZULU",
+      "norad": "NORAD",
+      "nato": "QG OTAN",
+      "pacom": "PACOM"
+    }
   }
 }

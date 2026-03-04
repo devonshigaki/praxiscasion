@@ -36,5 +36,79 @@
     "submit": "Enviar",
     "cancel": "Cancelar",
     "loading": "Cargando..."
+  },
+  "home": {
+    "hero": {
+      "title": "Domine el Futuro. Posea la Ventaja. Juntos, Dominamos la Misión.",
+      "description": "Praxis conecta al gobierno, innovadores y operadores para reducir el riesgo de la tecnología y cumplir con la misión, el cronograma y el presupuesto. No está comprando una capacidad. Está asegurando el éxito de la misión.",
+      "cta_primary": "Solicitar Consulta de Asociación",
+      "cta_secondary": "Ver Capacidades"
+    },
+    "capabilities": {
+      "section_title": "Capacidades",
+      "section_description": "Operacionalizamos la innovación antes de que se formen barreras.",
+      "view_all": "Ver todas las capacidades",
+      "items": [
+        {
+          "title": "Preparación Empresarial",
+          "description": "Funciones diseñadas, alineadas y validadas antes de la demanda operativa."
+        },
+        {
+          "title": "Comunicación Estratégica",
+          "description": "Marcos de mensajería establecidos antes de que se requiera alineación."
+        },
+        {
+          "title": "Integración de Empresas",
+          "description": "Innovación comercial traducida en soluciones gubernamentales implementables."
+        },
+        {
+          "title": "Prestación de Servicios de Salud",
+          "description": "Tecnología que prioriza la prestación de atención sobre la carga administrativa."
+        }
+      ]
+    },
+    "principles": {
+      "section_title": "Principios de Operación",
+      "section_description": "Cómo logramos el éxito de la misión.",
+      "cta": "Nuestro enfoque",
+      "items": [
+        {
+          "title": "Inclinación por la Acción",
+          "description": "El progreso se crea mediante el movimiento decisivo, no la deliberación prolongada."
+        },
+        {
+          "title": "Velocidad con Disciplina",
+          "description": "La eficiencia importa, pero la velocidad debe ser intencional, estructurada y repetible."
+        },
+        {
+          "title": "Conducta Profesional como Línea Base",
+          "description": "El éxito de la misión depende del compromiso disciplinado, respetuoso y ético."
+        },
+        {
+          "title": "Colaboración Radical",
+          "description": "La colaboración multifuncional y el flujo abierto de información son esenciales para romper silos y acelerar resultados."
+        },
+        {
+          "title": "Comprensión Compartida, Propiedad Compartida",
+          "description": "La comunicación clara y la transparencia alinean a los equipos y fomentan la responsabilidad colectiva."
+        },
+        {
+          "title": "Búsqueda de lo Irrazonable",
+          "description": "La innovación significativa proviene de quienes están dispuestos a intentar lo que otros consideran imposible."
+        }
+      ]
+    },
+    "cta": {
+      "subtext": "Servimos como el puente esencial entre las oficinas de programas gubernamentales, los desarrolladores de tecnología innovadora y los usuarios finales que apoyan.",
+      "title": "¿Listo para asegurar el éxito de la misión?",
+      "button": "Iniciar una Conversación"
+    },
+    "clocks": {
+      "washington": "WASHINGTON D.C.",
+      "utc": "UTC/ZULU",
+      "norad": "NORAD",
+      "nato": "Cuartel General de la OTAN",
+      "pacom": "PACOM"
+    }
   }
 }

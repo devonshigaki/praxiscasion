@@ -36,5 +36,79 @@
     "submit": "Submit",
     "cancel": "Cancel",
     "loading": "Loading..."
+  },
+  "home": {
+    "hero": {
+      "title": "Command the Future. Own the Advantage. Together, We Master the Mission.",
+      "description": "Praxis bridges government, innovators, and operators to de-risk technology and deliver on mission, schedule, and cost. You are not buying a capability. You are securing mission success.",
+      "cta_primary": "Request Partnership Inquiry",
+      "cta_secondary": "View Capabilities"
+    },
+    "capabilities": {
+      "section_title": "Capabilities",
+      "section_description": "We operationalize innovation before barriers form.",
+      "view_all": "View all capabilities",
+      "items": [
+        {
+          "title": "Enterprise Readiness",
+          "description": "Functions designed, aligned, and validated ahead of operational demand."
+        },
+        {
+          "title": "Strategic Communication",
+          "description": "Messaging frameworks established before alignment is required."
+        },
+        {
+          "title": "Venture Integration",
+          "description": "Commercial innovation translated into deployable government solutions."
+        },
+        {
+          "title": "Healthcare Delivery",
+          "description": "Technology that prioritizes care delivery over administrative burden."
+        }
+      ]
+    },
+    "principles": {
+      "section_title": "Operating Principles",
+      "section_description": "How we deliver mission success.",
+      "cta": "Our approach",
+      "items": [
+        {
+          "title": "Bias for Action",
+          "description": "Progress is created by decisive movement, not prolonged deliberation."
+        },
+        {
+          "title": "Speed with Discipline",
+          "description": "Efficiency matters, but speed must be intentional, structured, and repeatable."
+        },
+        {
+          "title": "Professional Conduct as a Baseline",
+          "description": "Mission success depends on disciplined, respectful, and ethical engagement."
+        },
+        {
+          "title": "Radical Collaboration",
+          "description": "Cross-functional collaboration and open information flow are essential to breaking silos and accelerating outcomes."
+        },
+        {
+          "title": "Shared Understanding, Shared Ownership",
+          "description": "Clear communication and transparency align teams and drive collective accountability."
+        },
+        {
+          "title": "Pursuit of the Unreasonable",
+          "description": "Meaningful innovation comes from those willing to attempt what others consider impossible."
+        }
+      ]
+    },
+    "cta": {
+      "subtext": "We serve as the essential bridge between government program offices, innovative technology developers, and the end users they support.",
+      "title": "Ready to secure mission success?",
+      "button": "Start a Conversation"
+    },
+    "clocks": {
+      "washington": "WASHINGTON D.C.",
+      "utc": "UTC/ZULU",
+      "norad": "NORAD",
+      "nato": "NATO HQ",
+      "pacom": "PACOM"
+    }
   }
 }

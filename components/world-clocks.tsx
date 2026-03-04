@@ -1,20 +1,41 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 interface ClockData {
-  label: string;
+  key: string;
   timezone: string;
   abbrev: string;
 }
 
-const clocks: ClockData[] = [
-  { label: "WASHINGTON D.C.", timezone: "America/New_York", abbrev: "EST" },
-  { label: "UTC/ZULU", timezone: "UTC", abbrev: "Z" },
-  { label: "NORAD", timezone: "America/Denver", abbrev: "MST" },
-  { label: "NATO HQ", timezone: "Europe/Brussels", abbrev: "CET" },
-  { label: "PACOM", timezone: "Pacific/Honolulu", abbrev: "HST" },
-];
+export function WorldClocks() {
+  const t = useTranslations("home.clocks");
+
+  const clocks: ClockData[] = [
+    { key: "washington", timezone: "America/New_York", abbrev: "EST" },
+    { key: "utc", timezone: "UTC", abbrev: "Z" },
+    { key: "norad", timezone: "America/Denver", abbrev: "MST" },
+    { key: "nato", timezone: "Europe/Brussels", abbrev: "CET" },
+    { key: "pacom", timezone: "Pacific/Honolulu", abbrev: "HST" },
+  ];
+
+  return (
+    <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
+      {clocks.map((clock) => (
+        <div key={clock.key} className="flex flex-col items-center gap-2">
+          <AnalogClock timezone={clock.timezone} />
+          <div className="text-center">
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              {t(clock.key)}
+            </div>
+            <DigitalTime timezone={clock.timezone} abbrev={clock.abbrev} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function AnalogClock({ timezone }: { timezone: string }) {
   const [time, setTime] = useState<Date | null>(null);
@@ -107,24 +128,6 @@ function DigitalTime({ timezone, abbrev }: { timezone: string; abbrev: string })
   return (
     <div className="font-mono text-xs text-foreground/80 tracking-wider">
       {time} <span className="text-accent">{abbrev}</span>
-    </div>
-  );
-}
-
-export function WorldClocks() {
-  return (
-    <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
-      {clocks.map((clock) => (
-        <div key={clock.label} className="flex flex-col items-center gap-2">
-          <AnalogClock timezone={clock.timezone} />
-          <div className="text-center">
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              {clock.label}
-            </div>
-            <DigitalTime timezone={clock.timezone} abbrev={clock.abbrev} />
-          </div>
-        </div>
-      ))}
     </div>
   );
 }
