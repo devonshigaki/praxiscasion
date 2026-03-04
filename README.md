@@ -423,7 +423,7 @@ Receives webhooks from Strapi CMS when content is published/updated.
     "updatedAt": "2025-03-04T..."
   },
   "meta": {
-    "source": "strapi-cms",
+    "source": "cms",
     "site": "praxiscasion",
     "timestamp": "2025-03-04T...",
     "webhookType": "entry.publish",

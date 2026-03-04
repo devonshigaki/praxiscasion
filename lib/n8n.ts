@@ -387,7 +387,7 @@ export function buildContentPayload(
       updatedAt: entry.updatedAt as string | undefined,
     },
     meta: {
-      source: 'strapi-cms',
+      source: 'cms',
       site: 'praxiscasion',
       timestamp: new Date().toISOString(),
       webhookType: event,
