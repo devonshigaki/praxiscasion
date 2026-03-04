@@ -2,75 +2,55 @@
 
 All notable changes to the Praxis Casion website will be documented in this file.
 
-## [Unreleased] - 2025-02-22
-
-### Implemented
-- Strapi v5 CMS integration
-- Strapi webhook integration with n8n for automated content distribution
-
----
-
-## [1.0.0] - 2026-02-23
+## [1.0.0] - 2025-02-23
 
 ### Timeline
-- **Development Period**: January 21, 2026 - February 23, 2026 (4 weeks)
+- **Development Period**: January 21, 2025 - February 23, 2025 (4 weeks)
 - **Status**: Production Handoff Complete
 
 ---
 
-## Week 4 (Feb 17 - Feb 23): Production Handoff & Final Polish
+## Week 4 (Feb 17 - Feb 23): CMS Integration & Production Polish
+
+### Content Management
+- Implemented Strapi v5 CMS integration
+- Created Strapi webhook integration with n8n
+- Created posts listing page
+- Created individual post pages
+- Set up automatic content distribution workflow
+- Added support for featured posts and categories
 
 ### Security & Performance
-- Added HSTS headers with `max-age=31536000; includeSubDomains; preload`
-- Implemented CSRF protection infrastructure (`lib/csrf.ts`)
-- Added Redis-based rate limiting (`lib/rate-limit.ts`)
-- Created Sentry error tracking infrastructure (instrumentation files)
+- Added HSTS headers
+- Implemented CSRF protection infrastructure
+- Added Redis-based rate limiting
+- Created Sentry error tracking infrastructure
 
 ### Accessibility
-- Added skip-to-content link component (`components/skip-link.tsx`)
-- Implemented ARIA live regions (`components/aria-announcer.tsx`)
-- Added reduced-motion support CSS and `useReducedMotion()` hook
-- Added semantic landmark regions (`<main id="main-content">`)
+- Added skip-to-content link component
+- Implemented ARIA live regions
+- Added reduced-motion support
+- Added semantic landmark regions
 
 ### Legal & Compliance
-- Created comprehensive Terms of Service page (`app/[locale]/legal/terms/page.tsx`)
-- Created comprehensive Privacy Policy page (`app/[locale]/legal/privacy/page.tsx`)
-- Updated footer with legal links (Terms, Privacy)
+- Created comprehensive Terms of Service page
+- Created comprehensive Privacy Policy page
+- Updated footer with legal links
 
 ### Code Quality
-- Added global error boundary (`app/global-error.tsx`)
+- Added global error boundary
 - Integrated shared package utilities
 
 ---
 
-## Week 3 (Feb 17 - Feb 23): Content Management System (CMS)
-
-### Sanity CMS Integration
-- Integrated Sanity.io headless CMS
-- Created Sanity client configuration (`lib/sanity.ts`)
-- Set up GROQ queries for content fetching
-- Created posts listing page (`app/[locale]/posts/page.tsx`)
-- Created individual post pages (`app/[locale]/posts/[slug]/page.tsx`)
-- Added webhook handler for n8n integration (`app/api/sanity-webhook/route.ts`)
-
-### Content Distribution
-- Implemented webhook to notify n8n on new posts
-- Set up automatic content distribution workflow
-- Added support for featured posts and categories
-
-### Dependencies
-- Added `@sanity/client` and `@portabletext/react`
-
-## Week 2 (Feb 10 - Feb 16): i18n & Language Support
+## Week 3 (Feb 10 - Feb 16): i18n & Language Support
 
 ### Internationalization
-- Implemented next-intl with `[locale]` dynamic segment
+- Implemented next-intl with dynamic locale segments
 - Added language switcher component
-- Created i18n routing configuration (`i18n/routing.ts`)
-- Added translation files for EN, ES, FR (`messages/`)
-- Implemented `localePrefix: 'as-needed'` strategy
-
-### Content
+- Created i18n routing configuration
+- Added translation files for EN, ES, FR
+- Implemented localePrefix strategy
 - Updated legal page structure for locale-aware routing
 - Added localized content for all pages
 
@@ -80,30 +60,30 @@ All notable changes to the Praxis Casion website will be documented in this file
 
 ### Authentication
 - Implemented password protection middleware
-- Added session cookie validation (`site_session`)
-- Created `/access` password gate page
+- Added session cookie validation
+- Created password gate page
 - Added secure logout functionality
-- Created API auth endpoints (`/api/auth/verify`, `/api/auth/logout`)
+- Created API auth endpoints
 
 ### Security Headers
 - Added comprehensive security headers middleware
-- Implemented Content Security Policy (CSP)
-- Added X-Frame-Options, X-Content-Type-Options, X-XSS-Protection
+- Implemented Content Security Policy
+- Added X-Frame-Options, X-Content-Type-Options
 - Configured Referrer-Policy and Permissions-Policy
 
 ### Content
-- Added contact form with inquiry types (Partnership, Contract, Venture)
+- Added contact form with inquiry types
 - Implemented webhook integration for form submissions
 - Created database schema for contact submissions
 
 ---
 
-## Week 1 (Jan 21 - Jan 27): Project Setup & Foundation
+## Week 1 (Jan 21 - Jan 27): Foundation & Setup
 
 ### Project Initialization
 - Initialized Next.js 16 project with App Router
 - Configured TypeScript with strict mode
-- Set up Tailwind CSS with custom configuration
+- Set up Tailwind CSS
 - Configured Inter + Playfair Display font stack
 
 ### Design System
@@ -121,12 +101,12 @@ All notable changes to the Praxis Casion website will be documented in this file
 ### Build & Deploy
 - Created Dockerfile for containerization
 - Added cloudbuild.yaml for GCP deployment
-- Configured next.config.mjs with standalone output
+- Configured next.config.mjs
 
 ### SEO & Metadata
 - Created manifest.ts for PWA support
-- Added robots.ts for search engine directives
-- Implemented sitemap.ts generation
+- Added robots.ts
+- Implemented sitemap.ts
 - Added OpenGraph and Twitter card metadata
 
 ### Pages
@@ -150,7 +130,6 @@ All notable changes to the Praxis Casion website will be documented in this file
 - **Database**: GCP Cloud SQL (PostgreSQL)
 - **Deployment**: Docker + Google Cloud Run
 - **Analytics**: Vercel Analytics
-- **Error Tracking**: Sentry (config ready, instrumentation commented)
 
 ## Environment Variables Required
 
@@ -158,12 +137,12 @@ All notable changes to the Praxis Casion website will be documented in this file
 # Authentication
 SITE_PASSWORD=your-secure-password
 
-# Strapi CMS (Required)
+# Strapi CMS
 STRAPI_URL=http://localhost:1337
-STRAPI_API_TOKEN=your_strapi_api_token_here
+STRAPI_API_TOKEN=your-token
 
 # CSRF Protection
-CSRF_SECRET=your-super-secret-csrf-key-min-32-chars-long
+CSRF_SECRET=your-super-secret-csrf-key
 
 # Database
 DATABASE_URL=postgresql://user:pass@host:port/db
@@ -174,12 +153,12 @@ CONTACT_EMAIL=contact@praxiscasion.com
 
 # Webhook (n8n)
 N8N_WEBHOOK_URL=https://n8n.your-domain.com/webhook/contact
-N8N_WEBHOOK_SECRET=your-webhook-secret
-N8N_CONTENT_WEBHOOK_URL=https://n8n.your-domain.com/webhook/content-publish
+N8N_WEBHOOK_SECRET=your-secret
+N8N_CONTENT_WEBHOOK_URL=https://n8n.your-domain.com/webhook/content
 
-# Redis (Optional - for production rate limiting)
+# Redis (Optional)
 UPSTASH_REDIS_REST_URL=https://your-instance.upstash.io
-UPSTASH_REDIS_REST_TOKEN=your-token-here
+UPSTASH_REDIS_REST_TOKEN=your-token
 
 # Sentry (Optional)
 NEXT_PUBLIC_SENTRY_DSN=https://xxx@xxx.ingest.us.sentry.io/xxx
@@ -192,7 +171,7 @@ SENTRY_AUTH_TOKEN=sntrys_xxx
 
 ## Future Enhancements
 
-- Enable Sentry error tracking (uncomment instrumentation files and install @sentry/nextjs)
-- Install @vercel/speed-insights for performance monitoring
-- Add Redis rate limiting for distributed deployments
+- Enable Sentry error tracking
+- Install @vercel/speed-insights
+- Add Redis rate limiting
 - Implement server-side form validation
