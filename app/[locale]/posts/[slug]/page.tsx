@@ -1,7 +1,8 @@
-import { sanityClient, queries, getSanityImageUrl } from '@/lib/sanity'
+import { getPostBySlug, getStrapiImageUrl, StrapiPost } from '@/lib/strapi'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { BlocksRenderer, type BlocksContent } from '@strapi/blocks-react-renderer'
 
 interface PostPageProps {
   params: Promise<{ slug: string; locale: string }>
@@ -9,7 +10,7 @@ interface PostPageProps {
 
 export async function generateMetadata({ params }: PostPageProps) {
   const { slug } = await params
-  const post = await sanityClient.fetch(queries.postBySlug, { slug })
+  const post = await getPostBySlug(slug)
 
   if (!post) {
     return { title: 'Post Not Found' }
@@ -23,14 +24,14 @@ export async function generateMetadata({ params }: PostPageProps) {
 
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params
-  const post = await sanityClient.fetch(queries.postBySlug, { slug })
+  const post = await getPostBySlug(slug)
 
   if (!post) {
     notFound()
   }
 
-  const imageUrl = post.coverImage ? getSanityImageUrl(post.coverImage.asset._ref) : null
-  const authorImageUrl = post.author?.image ? getSanityImageUrl(post.author.image.asset._ref) : null
+  const imageUrl = getStrapiImageUrl(post.coverImage)
+  const authorImageUrl = getStrapiImageUrl(post.author?.image)
 
   return (
     <main className="min-h-screen bg-background pt-20">
@@ -48,8 +49,8 @@ export default async function PostPage({ params }: PostPageProps) {
           <header className="mb-12">
             <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
               <span>{new Date(post.publishedAt).toLocaleDateString()}</span>
-              {post.categories?.map((cat: any) => (
-                <span key={cat.slug.current} className="px-2 py-1 bg-secondary rounded">
+              {post.categories?.map((cat) => (
+                <span key={cat.slug} className="px-2 py-1 bg-secondary rounded">
                   {cat.title}
                 </span>
               ))}
@@ -77,23 +78,81 @@ export default async function PostPage({ params }: PostPageProps) {
             </div>
           )}
 
-          {/* Content */}
-          <div className="prose prose-neutral dark:prose-invert max-w-none">
-            {post.content && (
-              <div className="space-y-4">
-                {post.content.map((block: any, index: number) => {
-                  if (block._type === 'block') {
-                    return (
-                      <p key={index} className="leading-relaxed text-foreground/90">
-                        {block.children?.map((child: any) => child.text).join('')}
-                      </p>
-                    )
-                  }
-                  return null
-                })}
-              </div>
-            )}
-          </div>
+          {/* Content - Using Strapi Blocks Renderer */}
+          {post.content && (
+            <div className="prose prose-neutral dark:prose-invert max-w-none">
+              <BlocksRenderer 
+                content={post.content as BlocksContent}
+                blocks={{
+                  paragraph: ({ children }) => (
+                    <p className="leading-relaxed text-foreground/90 mb-4">{children}</p>
+                  ),
+                  heading: ({ children, level }) => {
+                    const classes = {
+                      1: 'text-3xl font-bold mt-8 mb-4',
+                      2: 'text-2xl font-bold mt-8 mb-4',
+                      3: 'text-xl font-bold mt-6 mb-3',
+                      4: 'text-lg font-bold mt-6 mb-3',
+                      5: 'text-base font-bold mt-4 mb-2',
+                      6: 'text-sm font-bold mt-4 mb-2',
+                    }
+                    const className = classes[level as keyof typeof classes]
+                    switch (level) {
+                      case 1:
+                        return <h1 className={className}>{children}</h1>
+                      case 2:
+                        return <h2 className={className}>{children}</h2>
+                      case 3:
+                        return <h3 className={className}>{children}</h3>
+                      case 4:
+                        return <h4 className={className}>{children}</h4>
+                      case 5:
+                        return <h5 className={className}>{children}</h5>
+                      case 6:
+                        return <h6 className={className}>{children}</h6>
+                      default:
+                        return <h2 className={className}>{children}</h2>
+                    }
+                  },
+                  list: ({ children, format }) => (
+                    <ul className={format === 'ordered' ? 'list-decimal pl-6 mb-4' : 'list-disc pl-6 mb-4'}>
+                      {children}
+                    </ul>
+                  ),
+                  'list-item': ({ children }) => <li className="mb-1">{children}</li>,
+                  link: ({ children, url }) => (
+                    <a href={url} className="text-primary hover:underline">
+                      {children}
+                    </a>
+                  ),
+                  image: ({ image }) => {
+                    const imgUrl = getStrapiImageUrl(image as unknown as StrapiPost['coverImage'])
+                    return imgUrl ? (
+                      <div className="my-6">
+                        <Image
+                          src={imgUrl}
+                          alt={(image as unknown as { alternativeText?: string })?.alternativeText || ''}
+                          width={800}
+                          height={450}
+                          className="rounded-lg object-cover"
+                        />
+                      </div>
+                    ) : null
+                  },
+                  quote: ({ children }) => (
+                    <blockquote className="border-l-4 border-primary pl-4 italic my-6">
+                      {children}
+                    </blockquote>
+                  ),
+                  code: ({ children }) => (
+                    <pre className="bg-secondary p-4 rounded-lg overflow-x-auto my-4">
+                      <code className="text-sm font-mono">{children}</code>
+                    </pre>
+                  ),
+                }}
+              />
+            </div>
+          )}
 
           {/* Author */}
           {post.author && (
@@ -120,7 +179,7 @@ export default async function PostPage({ params }: PostPageProps) {
           )}
 
           {/* Tags */}
-          {post.tags?.length > 0 && (
+          {post.tags && post.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2">
               {post.tags.map((tag: string) => (
                 <span

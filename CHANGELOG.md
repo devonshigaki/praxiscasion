@@ -2,6 +2,16 @@
 
 All notable changes to the Praxis Casion website will be documented in this file.
 
+## [Unreleased] - 2025-03-04
+
+### Changed
+- Migrated from Sanity CMS to Strapi v5
+
+### Added
+- Strapi webhook integration with n8n for automated content distribution
+
+---
+
 ## [1.0.0] - 2026-02-23
 
 ### Timeline
@@ -139,15 +149,21 @@ All notable changes to the Praxis Casion website will be documented in this file
 - **Fonts**: Inter (sans), Playfair Display (serif)
 - **i18n**: next-intl 4.8.3
 - **Auth**: Custom cookie-based session
+- **CMS**: Strapi v5 (migrated from Sanity.io)
 - **Database**: GCP Cloud SQL (PostgreSQL)
 - **Deployment**: Docker + Google Cloud Run
 - **Analytics**: Vercel Analytics
+- **Error Tracking**: Sentry (config ready, instrumentation commented)
 
 ## Environment Variables Required
 
 ```bash
 # Authentication
 SITE_PASSWORD=your-secure-password
+
+# Strapi CMS (Required)
+STRAPI_URL=http://localhost:1337
+STRAPI_API_TOKEN=your_strapi_api_token_here
 
 # CSRF Protection
 CSRF_SECRET=your-super-secret-csrf-key-min-32-chars-long
@@ -162,6 +178,7 @@ CONTACT_EMAIL=contact@praxiscasion.com
 # Webhook (n8n)
 N8N_WEBHOOK_URL=https://n8n.your-domain.com/webhook/contact
 N8N_WEBHOOK_SECRET=your-webhook-secret
+N8N_CONTENT_WEBHOOK_URL=https://n8n.your-domain.com/webhook/content-publish
 
 # Redis (Optional - for production rate limiting)
 UPSTASH_REDIS_REST_URL=https://your-instance.upstash.io
@@ -178,7 +195,7 @@ SENTRY_AUTH_TOKEN=sntrys_xxx
 
 ## Future Enhancements
 
-- Enable Sentry error tracking (uncomment instrumentation files)
+- Enable Sentry error tracking (uncomment instrumentation files and install @sentry/nextjs)
 - Install @vercel/speed-insights for performance monitoring
 - Add Redis rate limiting for distributed deployments
 - Implement server-side form validation

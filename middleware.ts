@@ -9,6 +9,9 @@ const intlMiddleware = createIntlMiddleware(routing);
 // Routes that don't require authentication (with or without locale prefix)
 const publicRoutes = ["/access", "/api/auth/verify", "/api/auth/logout", "/en/access", "/es/access", "/fr/access"];
 
+// Admin routes that require authentication
+const adminRoutes = ["/admin"];
+
 // Security headers to add to all responses
 const securityHeaders = {
   'X-Frame-Options': 'DENY',
@@ -33,10 +36,64 @@ const cspHeader = `
   upgrade-insecure-requests;
 `;
 
+function isAdminRoute(pathname: string): boolean {
+  return adminRoutes.some((route) => pathname.startsWith(route));
+}
+
+function isPublicRoute(pathname: string): boolean {
+  return publicRoutes.some((route) => pathname.startsWith(route));
+}
+
+function isApiRoute(pathname: string): boolean {
+  return pathname.startsWith("/api/");
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const session = request.cookies.get("site_session");
+  const isAuthenticated = session?.value === "authenticated";
 
-  // Handle i18n first
+  // Handle admin routes first (outside i18n)
+  if (isAdminRoute(pathname)) {
+    if (!isAuthenticated) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/access";
+      url.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(url);
+    }
+    
+    // Admin routes skip i18n middleware
+    const response = NextResponse.next();
+    
+    // Add security headers
+    Object.entries(securityHeaders).forEach(([key, value]) => {
+      response.headers.set(key, value);
+    });
+    response.headers.set(
+      'Content-Security-Policy',
+      cspHeader.replace(/\s{2,}/g, ' ').trim()
+    );
+    
+    return response;
+  }
+
+  // Handle API routes (skip i18n middleware)
+  if (isApiRoute(pathname)) {
+    const response = NextResponse.next();
+    
+    // Add security headers
+    Object.entries(securityHeaders).forEach(([key, value]) => {
+      response.headers.set(key, value);
+    });
+    response.headers.set(
+      'Content-Security-Policy',
+      cspHeader.replace(/\s{2,}/g, ' ').trim()
+    );
+    
+    return response;
+  }
+
+  // Handle i18n routes
   const intlResponse = intlMiddleware(request);
   
   // If next-intl returns a redirect, return that response
@@ -47,31 +104,23 @@ export function middleware(request: NextRequest) {
   let response: NextResponse;
 
   // Allow public routes
-  if (publicRoutes.some((route) => pathname.startsWith(route))) {
+  if (isPublicRoute(pathname)) {
     response = intlResponse;
   }
-  // Allow API routes
-  else if (pathname.startsWith("/api/")) {
-    response = intlResponse;
-  }
-  // Check for auth cookie
-  else {
-    const session = request.cookies.get("site_session");
-
-    if (session?.value !== "authenticated") {
-      const url = request.nextUrl.clone();
-      // Check if pathname already has locale prefix
-      const localeMatch = pathname.match(/^\/(en|es|fr)\//);
-      if (localeMatch) {
-        url.pathname = `/${localeMatch[1]}/access`;
-      } else {
-        url.pathname = "/access";
-      }
-      url.searchParams.set("redirect", pathname);
-      response = NextResponse.redirect(url);
+  // Check for auth cookie on protected routes
+  else if (!isAuthenticated) {
+    const url = request.nextUrl.clone();
+    // Check if pathname already has locale prefix
+    const localeMatch = pathname.match(/^\/(en|es|fr)\//);
+    if (localeMatch) {
+      url.pathname = `/${localeMatch[1]}/access`;
     } else {
-      response = intlResponse;
+      url.pathname = "/access";
     }
+    url.searchParams.set("redirect", pathname);
+    response = NextResponse.redirect(url);
+  } else {
+    response = intlResponse;
   }
 
   // Add security headers

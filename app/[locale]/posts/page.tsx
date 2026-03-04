@@ -1,4 +1,4 @@
-import { sanityClient, queries, getSanityImageUrl } from '@/lib/sanity'
+import { getPosts, getFeaturedPosts, getStrapiImageUrl, StrapiPost } from '@/lib/strapi'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -8,8 +8,8 @@ export const metadata = {
 }
 
 export default async function PostsPage() {
-  const posts = await sanityClient.fetch(queries.allPosts)
-  const featuredPosts = await sanityClient.fetch(queries.featuredPosts)
+  const posts = await getPosts()
+  const featuredPosts = await getFeaturedPosts()
 
   return (
     <main className="min-h-screen bg-background pt-20">
@@ -32,8 +32,8 @@ export default async function PostsPage() {
                 Featured
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {featuredPosts.map((post: any) => (
-                  <FeaturedPostCard key={post._id} post={post} />
+                {featuredPosts.map((post: StrapiPost) => (
+                  <FeaturedPostCard key={post.documentId} post={post} />
                 ))}
               </div>
             </div>
@@ -45,8 +45,8 @@ export default async function PostsPage() {
               All Articles
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {posts?.map((post: any) => (
-                <PostCard key={post._id} post={post} />
+              {posts?.map((post: StrapiPost) => (
+                <PostCard key={post.documentId} post={post} />
               ))}
             </div>
           </div>
@@ -62,12 +62,12 @@ export default async function PostsPage() {
   )
 }
 
-function FeaturedPostCard({ post }: { post: any }) {
-  const imageUrl = post.coverImage ? getSanityImageUrl(post.coverImage.asset._ref) : null
+function FeaturedPostCard({ post }: { post: StrapiPost }) {
+  const imageUrl = getStrapiImageUrl(post.coverImage)
 
   return (
     <article className="group">
-      <Link href={`/posts/${post.slug.current}`} className="block">
+      <Link href={`/posts/${post.slug}`} className="block">
         {imageUrl && (
           <div className="relative aspect-[16/9] mb-4 overflow-hidden rounded-lg">
             <Image
@@ -95,12 +95,12 @@ function FeaturedPostCard({ post }: { post: any }) {
   )
 }
 
-function PostCard({ post }: { post: any }) {
-  const imageUrl = post.coverImage ? getSanityImageUrl(post.coverImage.asset._ref) : null
+function PostCard({ post }: { post: StrapiPost }) {
+  const imageUrl = getStrapiImageUrl(post.coverImage)
 
   return (
     <article className="group">
-      <Link href={`/posts/${post.slug.current}`} className="block">
+      <Link href={`/posts/${post.slug}`} className="block">
         {imageUrl && (
           <div className="relative aspect-[4/3] mb-4 overflow-hidden rounded-lg">
             <Image
