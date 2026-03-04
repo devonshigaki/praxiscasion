@@ -15,11 +15,6 @@ import {
 } from "lucide-react";
 import type { StrapiPost } from "@/lib/strapi";
 
-export const metadata = {
-  title: "Posts | Admin | Praxis Casion",
-  description: "Manage posts.",
-};
-
 export default function PostsPage() {
   const [posts, setPosts] = useState<StrapiPost[]>([]);
   const [loading, setLoading] = useState(true);

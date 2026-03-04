@@ -4,7 +4,7 @@
  * This module provides utilities for interacting with n8n automation workflows.
  * Used for triggering webhooks, managing workflows, and tracking executions.
  * 
- * @see docs/N8N_INTEGRATION.md for detailed documentation
+ * @see docs/ARCHITECTURE.md for detailed documentation
  */
 
 // n8n webhook payload types

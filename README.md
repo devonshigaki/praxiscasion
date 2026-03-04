@@ -328,7 +328,7 @@ const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
 
 ## n8n Automation
 
-The website integrates with [n8n](https://n8n.io/) for workflow automation. See [docs/N8N_INTEGRATION.md](docs/N8N_INTEGRATION.md) for detailed documentation.
+The website integrates with [n8n](https://n8n.io/) for workflow automation. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed documentation.
 
 ### Overview
 
@@ -465,7 +465,7 @@ Generic endpoint to trigger n8n workflows programmatically.
 - **Webhook Mode**: Trigger via webhook URL
 - **API Mode**: Execute workflow by ID (requires `N8N_API_KEY`)
 
-See [docs/N8N_INTEGRATION.md](docs/N8N_INTEGRATION.md) for detailed API documentation.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed API documentation.
 
 ### POST /api/auth/verify
 
@@ -559,7 +559,7 @@ praxiscasion-website/
 │   ├── API.md                    # API documentation
 │   ├── ARCHITECTURE.md           # Architecture overview
 │   ├── DEPLOYMENT.md             # Deployment guide
-│   ├── N8N_INTEGRATION.md        # n8n automation guide
+│   ├── ARCHITECTURE.md           # Architecture & automation docs
 │   └── ...
 ├── middleware.ts                 # Auth middleware + i18n routing
 ├── instrumentation.ts            # Server instrumentation (Sentry ready)
