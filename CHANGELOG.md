@@ -2,12 +2,10 @@
 
 All notable changes to the Praxis Casion website will be documented in this file.
 
-## [Unreleased] - 2025-03-04
+## [Unreleased] - 2025-02-22
 
-### Changed
-- Migrated from Sanity CMS to Strapi v5
-
-### Added
+### Implemented
+- Strapi v5 CMS integration
 - Strapi webhook integration with n8n for automated content distribution
 
 ---
@@ -40,7 +38,6 @@ All notable changes to the Praxis Casion website will be documented in this file
 - Updated footer with legal links (Terms, Privacy)
 
 ### Code Quality
-- Fixed TypeScript type safety (`as any` → `as Locale`)
 - Added global error boundary (`app/global-error.tsx`)
 - Integrated shared package utilities
 
@@ -149,7 +146,7 @@ All notable changes to the Praxis Casion website will be documented in this file
 - **Fonts**: Inter (sans), Playfair Display (serif)
 - **i18n**: next-intl 4.8.3
 - **Auth**: Custom cookie-based session
-- **CMS**: Strapi v5 (migrated from Sanity.io)
+- **CMS**: Strapi v5
 - **Database**: GCP Cloud SQL (PostgreSQL)
 - **Deployment**: Docker + Google Cloud Run
 - **Analytics**: Vercel Analytics
