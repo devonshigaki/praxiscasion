@@ -6,9 +6,6 @@ import { routing } from './i18n/routing';
 // Create next-intl middleware
 const intlMiddleware = createIntlMiddleware(routing);
 
-// Routes that don't require authentication (with or without locale prefix)
-const publicRoutes = ["/access", "/api/auth/verify", "/api/auth/logout", "/en/access", "/es/access", "/fr/access"];
-
 // Admin routes that require authentication
 const adminRoutes = ["/admin"];
 
@@ -40,10 +37,6 @@ function isAdminRoute(pathname: string): boolean {
   return adminRoutes.some((route) => pathname.startsWith(route));
 }
 
-function isPublicRoute(pathname: string): boolean {
-  return publicRoutes.some((route) => pathname.startsWith(route));
-}
-
 function isApiRoute(pathname: string): boolean {
   return pathname.startsWith("/api/");
 }
@@ -53,7 +46,7 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get("site_session");
   const isAuthenticated = session?.value === "authenticated";
 
-  // Handle admin routes first (outside i18n)
+  // Handle admin routes (require authentication)
   if (isAdminRoute(pathname)) {
     if (!isAuthenticated) {
       const url = request.nextUrl.clone();
@@ -93,7 +86,7 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
-  // Handle i18n routes
+  // Handle i18n routes - ALL PUBLIC (no login required)
   const intlResponse = intlMiddleware(request);
   
   // If next-intl returns a redirect, return that response
@@ -101,44 +94,22 @@ export function middleware(request: NextRequest) {
     return intlResponse;
   }
 
-  let response: NextResponse;
-
-  // Allow public routes
-  if (isPublicRoute(pathname)) {
-    response = intlResponse;
-  }
-  // Check for auth cookie on protected routes
-  else if (!isAuthenticated) {
-    const url = request.nextUrl.clone();
-    // Check if pathname already has locale prefix
-    const localeMatch = pathname.match(/^\/(en|es|fr)\//);
-    if (localeMatch) {
-      url.pathname = `/${localeMatch[1]}/access`;
-    } else {
-      url.pathname = "/access";
-    }
-    url.searchParams.set("redirect", pathname);
-    response = NextResponse.redirect(url);
-  } else {
-    response = intlResponse;
-  }
-
-  // Add security headers
+  // Add security headers to all responses
   Object.entries(securityHeaders).forEach(([key, value]) => {
-    response.headers.set(key, value);
+    intlResponse.headers.set(key, value);
   });
 
   // Add CSP header
-  response.headers.set(
+  intlResponse.headers.set(
     'Content-Security-Policy',
     cspHeader.replace(/\s{2,}/g, ' ').trim()
   );
 
-  return response;
+  return intlResponse;
 }
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };
