@@ -36,7 +36,25 @@ All notable changes to the Praxis Casion website will be documented in this file
 
 ---
 
-## Week 3 (Feb 10 - Feb 16): i18n & Language Support
+## Week 3 (Feb 17 - Feb 23): Content Management System (CMS)
+
+### Sanity CMS Integration
+- Integrated Sanity.io headless CMS
+- Created Sanity client configuration (`lib/sanity.ts`)
+- Set up GROQ queries for content fetching
+- Created posts listing page (`app/[locale]/posts/page.tsx`)
+- Created individual post pages (`app/[locale]/posts/[slug]/page.tsx`)
+- Added webhook handler for n8n integration (`app/api/sanity-webhook/route.ts`)
+
+### Content Distribution
+- Implemented webhook to notify n8n on new posts
+- Set up automatic content distribution workflow
+- Added support for featured posts and categories
+
+### Dependencies
+- Added `@sanity/client` and `@portabletext/react`
+
+## Week 2 (Feb 10 - Feb 16): i18n & Language Support
 
 ### Internationalization
 - Implemented next-intl with `[locale]` dynamic segment
