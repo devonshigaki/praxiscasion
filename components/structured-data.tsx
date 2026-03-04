@@ -26,7 +26,6 @@ export function StructuredData({
   const orgData = type === 'organization' ? {
     ...baseData,
     '@type': 'Organization',
-    '@context': 'https://schema.org',
     name: 'Praxis Casion Defense Technologies',
     alternateName: 'Praxis Casion',
     url: 'https://praxiscasion.com',
@@ -44,7 +43,7 @@ export function StructuredData({
   } : null
 
   const websiteData = type === 'website' ? {
-    '@context': 'https://schema.org',
+    ...baseData,
     '@type': 'WebSite',
     name: 'Praxis Casion Defense Technologies',
     url: 'https://praxiscasion.com',
@@ -59,7 +58,7 @@ export function StructuredData({
   } : null
 
   const serviceData = type === 'service' ? {
-    '@context': 'https://schema.org',
+    ...baseData,
     '@type': 'Service',
     serviceType: 'Defense Technology Consulting',
     provider: {
@@ -107,7 +106,7 @@ export function StructuredData({
   } : null
 
   const webpageData = type === 'webpage' ? {
-    '@context': 'https://schema.org',
+    ...baseData,
     '@type': 'WebPage',
     ...baseData,
     isPartOf: {
