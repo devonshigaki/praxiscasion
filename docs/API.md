@@ -54,9 +54,9 @@ Submit contact form.
 {
   "name": "string (required)",
   "email": "string (required, email format)",
-  "company": "string (optional)",
-  "inquiry_type": "string (required: 'speaking' | 'advisory' | 'general')",
-  "message": "string (required, min 10 chars)"
+  "organization": "string (optional)",
+  "inquiryType": "string (required: 'partnership' | 'contract' | 'venture' | 'other')",
+  "context": "string (required, min 10 chars)"
 }
 ```
 
@@ -76,7 +76,7 @@ Submit contact form.
 }
 ```
 
-**Rate Limit:** 5 requests per minute per IP
+**Rate Limit:** 3 requests per 5 minutes per IP
 
 **Webhooks:** Sends to N8N_WEBHOOK_URL if configured
 
@@ -93,6 +93,80 @@ Check service health.
   "timestamp": "<ISO8601-timestamp>"
 }
 ```
+
+## Strapi Webhook
+
+### POST /api/strapi-webhook
+
+Receive webhook events from Strapi CMS.
+
+**Headers:**
+- `Authorization: Bearer <WEBHOOK_SECRET>` (required)
+
+**Request:**
+```json
+{
+  "event": "entry.create | entry.update | entry.delete | entry.publish | entry.unpublish",
+  "model": "string",
+  "entry": {
+    "id": "string",
+    "attributes": {}
+  }
+}
+```
+
+**Response (Success):**
+```json
+{
+  "success": true,
+  "message": "Webhook processed"
+}
+```
+
+**Response (Error):**
+```json
+{
+  "error": "Invalid webhook signature",
+  "code": "INVALID_SIGNATURE"
+}
+```
+
+## N8N Trigger
+
+### POST /api/n8n/trigger
+
+Trigger N8N workflow automation.
+
+**Headers:**
+- `X-N8N-Signature: <signature>` (required if N8N_WEBHOOK_SECRET configured)
+
+**Request:**
+```json
+{
+  "workflow": "string (required)",
+  "payload": {
+    "data": {}
+  }
+}
+```
+
+**Response (Success):**
+```json
+{
+  "success": true,
+  "executionId": "string"
+}
+```
+
+**Response (Error):**
+```json
+{
+  "error": "Workflow not found",
+  "code": "WORKFLOW_NOT_FOUND"
+}
+```
+
+**Rate Limit:** 10 requests per minute per IP
 
 ## Error Handling
 
@@ -118,12 +192,12 @@ All API endpoints return consistent error formats:
 
 ## Rate Limiting
 
-- Contact form: 5 requests/minute per IP
+- Contact form: 3 requests per 5 minutes per IP
 - Auth endpoints: 10 requests/minute per IP
 
 Headers returned:
 ```
-X-RateLimit-Limit: 5
+X-RateLimit-Limit: 3
 X-RateLimit-Remaining: 4
 X-RateLimit-Reset: 1709553600
 ```
