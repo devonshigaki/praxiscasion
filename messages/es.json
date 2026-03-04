@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "title": "Praxis Casion | Tecnologías de Defensa",
+    "description": "Tecnologías de defensa y soluciones de preparación empresarial. Sirviendo como el puente esencial entre oficinas de programas gubernamentales, desarrolladores de tecnología innovadora y los usuarios finales que apoyan."
+  },
+  "nav": {
+    "home": "Inicio",
+    "capabilities": "Capacidades",
+    "approach": "Enfoque",
+    "principals": "Principales",
+    "contact": "Contacto"
+  },
+  "footer": {
+    "copyright": "© {year} Praxis Casion",
+    "rights": "Todos los derechos reservados.",
+    "language": "Idioma"
+  },
+  "locale_switcher": {
+    "english": "English",
+    "spanish": "Español",
+    "french": "Français",
+    "label": "Seleccionar idioma"
+  },
+  "access": {
+    "title": "Praxis Casion",
+    "subtitle": "Acceso Requerido",
+    "placeholder": "Ingrese contraseña",
+    "error": "Contraseña incorrecta.",
+    "submit": "Entrar",
+    "loading": "Verificando..."
+  },
+  "common": {
+    "read_more": "Leer más",
+    "contact_us": "Contáctenos",
+    "learn_more": "Más información",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "loading": "Cargando..."
+  }
+}

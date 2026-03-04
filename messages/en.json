@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "title": "Praxis Casion | Defense Technologies",
+    "description": "Defense technologies and enterprise readiness solutions. Serving as the essential bridge between government program offices, innovative technology developers, and the end users they support."
+  },
+  "nav": {
+    "home": "Home",
+    "capabilities": "Capabilities",
+    "approach": "Approach",
+    "principals": "Principals",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "© {year} Praxis Casion",
+    "rights": "All rights reserved.",
+    "language": "Language"
+  },
+  "locale_switcher": {
+    "english": "English",
+    "spanish": "Español",
+    "french": "Français",
+    "label": "Select language"
+  },
+  "access": {
+    "title": "Praxis Casion",
+    "subtitle": "Access Required",
+    "placeholder": "Enter password",
+    "error": "Incorrect password.",
+    "submit": "Enter",
+    "loading": "Verifying..."
+  },
+  "common": {
+    "read_more": "Read more",
+    "contact_us": "Contact Us",
+    "learn_more": "Learn More",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "loading": "Loading..."
+  }
+}
