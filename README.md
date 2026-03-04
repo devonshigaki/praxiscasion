@@ -28,7 +28,6 @@ Defense technology consulting firm website featuring a dark-first "command cente
 - [Security](#security)
 - [Accessibility](#accessibility)
 - [Project Structure](#project-structure)
-- [Changelog](#changelog)
 
 ---
 
@@ -287,32 +286,6 @@ praxiscasion-website/
 | `lib/db/` | GCP Cloud SQL PostgreSQL connection pool configuration |
 | `database/` | SQL migrations and database setup documentation |
 | `workflows/` | n8n automation workflow JSON files |
-
----
-
-## Changelog
-
-### March 4, 2026
-- Fixed Next.js 16 `cookies()` Promise requirement
-- Added all 3 n8n workflow files
-- Enhanced technical documentation
-
-### March 3, 2026
-- Added password protection
-- Added language selector
-- Added GCP deployment setup
-- Created n8n workflows
-
-### February 14, 2026
-- Added US flag SVG branding
-- Updated navigation styling
-
-### February 5, 2026
-- Rebrand to Praxis Casion Defense Technologies
-- Added world clocks component
-
-### January 21, 2026
-- Initial repository setup
 
 ---
 
