@@ -75,13 +75,13 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <LanguageSwitcher />
             <Link
-              href="/privacy"
+              href="/legal/privacy"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
               Privacy
             </Link>
             <Link
-              href="/terms"
+              href="/legal/terms"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
               Terms
