@@ -1,30 +1,32 @@
-# Praxis Casion website
+# Praxis Casion
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
-
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/devons-projects-ea5b79e8/v0-praxis-casion-website)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/eGeWmI18Dhv)
+Defense technologies and enterprise readiness solutions.
 
 ## Overview
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+Praxis Casion serves as the essential bridge between government program offices, innovative technology developers, and the end users they support.
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
 
 ## Deployment
 
-Your project is live at:
-
-**[https://vercel.com/devons-projects-ea5b79e8/v0-praxis-casion-website](https://vercel.com/devons-projects-ea5b79e8/v0-praxis-casion-website)**
-
-## Build your app
-
-Continue building your app on:
-
-**[https://v0.app/chat/eGeWmI18Dhv](https://v0.app/chat/eGeWmI18Dhv)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Deployed on Vercel.

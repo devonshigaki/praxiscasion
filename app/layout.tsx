@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "healthcare delivery",
     "mission success",
   ],
-    generator: 'v0.app'
+
 };
 
 export const viewport: Viewport = {

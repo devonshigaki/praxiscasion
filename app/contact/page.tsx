@@ -15,11 +15,32 @@ export default function ContactPage() {
     inquiryType: "partnership",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In production, this would submit to a secure endpoint with CRM integration
-    setSubmitted(true);
+    setSubmitting(true);
+    setError("");
+    
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || "Failed to submit");
+      }
+      
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to submit. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -93,6 +114,12 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {error && (
+                      <div className="p-4 border border-destructive/50 bg-destructive/10 text-destructive text-sm">
+                        {error}
+                      </div>
+                    )}
+                    
                     <div className="space-y-2">
                       <label
                         htmlFor="inquiryType"
@@ -225,9 +252,10 @@ export default function ContactPage() {
                     <div className="pt-4">
                       <button
                         type="submit"
-                        className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200"
+                        disabled={submitting}
+                        className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/90 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
-                        Submit Inquiry
+                        {submitting ? "Submitting..." : "Submit Inquiry"}
                         <svg
                           className="w-4 h-4"
                           fill="none"
