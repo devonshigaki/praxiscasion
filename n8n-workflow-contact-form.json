@@ -1,0 +1,196 @@
+{
+  "name": "Praxis Casion - Contact Form Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "praxis-casion-contact",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Contact Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "praxis-casion-contact"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "validate-input",
+              "leftValue": "={{ $json.body.formData.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "isNotEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "validate-node",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calculate lead score based on inquiry type\nconst formData = $input.first().json.body.formData;\nconst inquiryType = formData.inquiryType;\nconst organization = formData.organization;\n\nlet leadScore = 0;\n\n// Score based on inquiry type\nif (inquiryType === 'contract') leadScore += 40;\nif (inquiryType === 'partnership') leadScore += 35;\nif (inquiryType === 'venture') leadScore += 25;\nif (inquiryType === 'other') leadScore += 15;\n\n// Score based on organization type (defense contractors score higher)\nconst orgLower = (organization || '').toLowerCase();\nif (orgLower.includes('defense') || orgLower.includes('gov') || orgLower.includes('federal')) {\n  leadScore += 30;\n}\nif (orgLower.includes('contractor') || orgLower.includes('systems')) {\n  leadScore += 20;\n}\n\n// Cap at 100\nleadScore = Math.min(leadScore, 100);\n\nreturn [{\n  json: {\n    ...$input.first().json,\n    leadScore,\n    leadTier: leadScore >= 70 ? 'High' : leadScore >= 40 ? 'Medium' : 'Low'\n  }\n}];"
+      },
+      "id": "leadscore-node",
+      "name": "Calculate Lead Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "contact@praxiscasion.com",
+        "toEmail": "={{ $json.body.formData.email }}",
+        "subject": "Thank you for your inquiry - Praxis Casion",
+        "text": "={{ 'Dear ' + $json.body.formData.name + ',\\n\\nThank you for your interest in Praxis Casion Defense Technologies. We have received your inquiry regarding ' + $json.body.formData.inquiryType + ' and will respond within two business days.\\n\\nBest regards,\\nPraxis Casion Team' }}",
+        "options": {}
+      },
+      "id": "email-confirmation-node",
+      "name": "Send Confirmation Email",
+      "type": "n8n-nodes-base.resend",
+      "typeVersion": 1,
+      "position": [850, 200],
+      "credentials": {
+        "resendApi": {
+          "id": "resend-credentials",
+          "name": "Resend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "contact@praxiscasion.com",
+        "toEmail": "contact@praxiscasion.com",
+        "subject": "=New Lead: {{ $json.body.formData.inquiryType }} - {{ $json.body.formData.organization }}",
+        "text": "={{ 'New Contact Form Submission\\n\\nName: ' + $json.body.formData.name + '\\nOrganization: ' + $json.body.formData.organization + '\\nEmail: ' + $json.body.formData.email + '\\nPhone: ' + ($json.body.formData.phone || 'N/A') + '\\nInquiry Type: ' + $json.body.formData.inquiryType + '\\nLead Score: ' + $json.leadScore + ' (' + $json.leadTier + ')\\n\\nMission Context:\\n' + $json.body.formData.context + '\\n\\nSubmitted: ' + $json.body.meta.timestamp }}",
+        "options": {}
+      },
+      "id": "email-notification-node",
+      "name": "Send Internal Notification",
+      "type": "n8n-nodes-base.resend",
+      "typeVersion": 1,
+      "position": [850, 400],
+      "credentials": {
+        "resendApi": {
+          "id": "resend-credentials",
+          "name": "Resend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {}
+      },
+      "id": "respond-success-node",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\": \"Invalid input\"}",
+        "options": {
+          "statusCode": 400
+        }
+      },
+      "id": "respond-error-node",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [450, 500]
+    }
+  ],
+  "connections": {
+    "Contact Form Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input": {
+      "main": [
+        [
+          {
+            "node": "Calculate Lead Score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Lead Score": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Internal Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Confirmation Email": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Internal Notification": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": ["praxis-casion", "contact-form", "defense"]
+}

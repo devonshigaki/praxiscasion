@@ -6,6 +6,11 @@ Defense technologies and enterprise readiness solutions.
 
 Praxis Casion serves as the essential bridge between government program offices, innovative technology developers, and the end users they support.
 
+## Access Credentials
+
+- **Password:** `password123!`
+- Can be customized by setting the `SITE_PASSWORD` environment variable
+
 ## Tech Stack
 
 - Next.js 16
@@ -26,15 +31,13 @@ Praxis Casion serves as the essential bridge between government program offices,
 # Install dependencies
 npm install
 
-# Set up environment
-cp .env.example .env
-# Edit .env with your values
-
 # Run development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser.
+
+**Default Password:** `password123!`
 
 ## Build
 
@@ -54,35 +57,44 @@ gcloud builds submit --config cloudbuild.yaml
 gcloud run deploy praxis-casion \
   --source . \
   --region=us-central1 \
-  --set-env-vars=SITE_PASSWORD=your_secure_password \
   --allow-unauthenticated
 ```
 
-### Environment Variables
+## Email Setup (Resend)
 
-Required:
-- `SITE_PASSWORD` - Password for site access
+To enable email notifications for form submissions:
+
+1. Sign up at [https://resend.com](https://resend.com)
+2. Create an API key
+3. Set the environment variable:
+   ```bash
+   RESEND_API_KEY=re_your_api_key
+   CONTACT_EMAIL=contact@praxiscasion.com
+   ```
+
+## Environment Variables
 
 Optional:
-- `N8N_WEBHOOK_URL` - n8n webhook endpoint for form submissions
-- `N8N_WEBHOOK_SECRET` - Secret for webhook verification
-- `RESEND_API_KEY` - Resend API key for email notifications
+- `SITE_PASSWORD` - Custom password (default: "password123!")
+- `RESEND_API_KEY` - Resend API key for email
 - `CONTACT_EMAIL` - Email address for notifications
+- `N8N_WEBHOOK_URL` - n8n webhook endpoint
+- `N8N_WEBHOOK_SECRET` - Webhook verification secret
+
+## Languages
+
+The site includes language selector buttons in the footer:
+- English (default)
+- Spanish
+- French
 
 ## Security
 
-This site uses password protection via Next.js middleware. All form submissions include:
+- Password protection via Next.js middleware
 - Rate limiting (5 requests/minute)
 - Input validation with Zod
-- Server-side processing
-- Optional n8n webhook integration
-
-## Project Structure
-
-- `app/` - Next.js app router pages
-- `app/api/` - API routes for auth and forms
-- `components/` - React components
-- `middleware.ts` - Authentication middleware
+- Server-side form processing
+- HTTP-only session cookies
 
 ## Documentation
 
