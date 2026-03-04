@@ -1,4 +1,7 @@
+'use client';
+
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Footer() {
   return (
@@ -70,13 +73,7 @@ export function Footer() {
             PRAXIS-Casion Defense Technologies. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <button className="hover:text-foreground transition-colors font-medium text-foreground">English</button>
-              <span>|</span>
-              <button className="hover:text-foreground transition-colors">Español</button>
-              <span>|</span>
-              <button className="hover:text-foreground transition-colors">Français</button>
-            </div>
+            <LanguageSwitcher />
             <Link
               href="/privacy"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
