@@ -235,15 +235,18 @@ Three n8n workflows included:
 ```
 praxiscasion-website/
 ├── app/
-│   ├── page.tsx                  # Home page
-│   ├── layout.tsx                # Root layout
-│   ├── globals.css               # Dark-first theme
-│   ├── capabilities/             # Services page
-│   ├── approach/                 # Principles page
-│   ├── principals/               # Team page
-│   ├── contact/                  # Contact form
-│   ├── access/                   # Password gate
-│   └── api/                      # API routes
+│   ├── [locale]/                 # i18n locale routes (en, es, fr)
+│   │   ├── page.tsx              # Home page
+│   │   ├── layout.tsx            # Locale layout with i18n providers
+│   │   ├── globals.css           # Dark-first theme
+│   │   ├── capabilities/         # Services page
+│   │   ├── approach/             # Principles page
+│   │   ├── principals/           # Team page
+│   │   ├── contact/              # Contact form
+│   │   └── access/               # Password gate
+│   ├── layout.tsx                # Root layout (pass-through)
+│   ├── globals.css               # Global styles
+│   └── api/                      # API routes (non-localized)
 │       ├── contact/route.ts
 │       └── auth/
 │           ├── verify/route.ts
